@@ -29,7 +29,7 @@
     <g transform="translate(34,116)">
       <rect width="406" height="120" rx="14" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="1.2"/>
       <text x="20" y="32" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#1A73E8">INIT-ONLY LEAN 4.37.0 + Z3</text>
-      <text x="20" y="72" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="28" font-weight="700" fill="#18202C">20 Thms · 7/7 Neg</text>
+      <text x="20" y="72" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="28" font-weight="700" fill="#18202C">21 Thms · 7/7 Neg</text>
       <text x="20" y="100" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="500" fill="#505D70">0 Mathlib · 0 sorry · 5/5 Z3/SymPy proofs</text>
     </g>
 

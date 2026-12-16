@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "upload_type": "software",
   "publication_date": "2026-12-16",
-  "description": "Formally verified quality-weighted sequential covering-radius packing framework (Q-Cover-TTC) for test-time compute (Best-of-N / Pass@k and mid-prefix branch pruning), evolutionary search pool diversity with PACE selective verification, and stereological Voronoi-hole benchmark blind-spot auditing. Ships 20 pure Init-only Lean 4.37.0 theorems (T1-T4) + 7/7 failing negative controls, 5/5 Z3/SymPy proofs, a zero-dependency header-only C++20 AVX-512/POSIX native engine with ctypes bridge (0/100k index mismatches, >= 15x CELF speedup), fail-closed drop-in shim and cover-ttc CLI, vendored CC0-1.0 S^3/S^4/S^5 certified spherical templates (DOI 10.5281/zenodo.25108994), and strictly 0 B-GPU sealed blind-holdout benchmarks including real Qwen2.5-0.5B-Instruct CPU rollouts on GSM8K and IFEval.",
+  "description": "Formally verified quality-weighted sequential covering-radius packing framework (Q-Cover-TTC) for test-time compute (Best-of-N / Pass@k and mid-prefix branch pruning), evolutionary search pool diversity with PACE selective verification, and stereological Voronoi-hole benchmark blind-spot auditing. Ships 21 pure Init-only Lean 4.37.0 theorems (T1-T4) + 7/7 failing negative controls, 5/5 Z3/SymPy proofs, a zero-dependency header-only C++20 AVX-512/POSIX native engine with ctypes bridge (0/100k index mismatches, >= 15x CELF speedup), fail-closed drop-in shim and cover-ttc CLI, vendored CC0-1.0 S^3/S^4/S^5 certified spherical templates (DOI 10.5281/zenodo.25108994), and strictly 0 B-GPU sealed blind-holdout benchmarks including real Qwen2.5-0.5B-Instruct CPU rollouts on GSM8K and IFEval.",
   "creators": [
     {
       "name": "Endres, Jordan D.",

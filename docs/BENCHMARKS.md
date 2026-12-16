@@ -8,7 +8,7 @@ Complete empirical and formal verification tables offloaded from [`README.md`](.
 
 All four positive files pass `lake build` and standalone `lean -D warningAsError=true -D warn.sorry=true` with **`0` Mathlib, `0` `sorryAx`, `0` `native_decide`, `0` `Lean.ofReduceBool`, `0` `grind`, and `0` `Classical.choice`**:
 
-| File | Audited Public Theorems (`20` total) | `#print axioms` Footprint |
+| File | Audited Public Theorems (`21` total) | `#print axioms` Footprint |
 | :--- | :--- | :--- |
 | [`MetricCovering.lean`](../lean/MetricCovering.lean) (`T1`) | `fin_pigeonhole`, `gonzalez_two_approx`, `deterministic_basin_hit`, `gonzalez_deterministic_basin_hit`, `gonzalez_two_approx_sharp` | `⊆ {propext, Quot.sound}` (`[]` on sharpness) |
 | [`SupportGateDominance.lean`](../lean/SupportGateDominance.lean) (`T2`) | `supportGated_zero_trash`, `antiTrash_dominance`, `plesnik_weighted_two_approx` | `⊆ {propext, Quot.sound}` (`[]` on dominance) |

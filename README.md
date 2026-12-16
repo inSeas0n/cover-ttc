@@ -34,7 +34,7 @@ Test-time compute (`Best-of-N`, mid-prefix pruning, evolutionary search) and ben
 
 **Cover-TTC (`Q-Cover-TTC`)** unifies quality gating with certified covering-radius geometry in one standalone `0 B`-GPU stack:
 
-1. **Formal Core (`lean/`, `src/cover_ttc/verify_z3.py`):** `20` audited Pure-`Init` Lean 4.37.0 theorems (`T1`–`T4`; `0` Mathlib/`sorry`/`native_decide`/`Classical.choice`), `7/7` failing negative controls (`rc = 1`), `5/5` Z3/SymPy proofs, and `10` vendored `CC0-1.0` certified $`S^3/S^4/S^5`$ spherical templates ([DOI 10.5281/zenodo.25108994](https://doi.org/10.5281/zenodo.25108994)).
+1. **Formal Core (`lean/`, `src/cover_ttc/verify_z3.py`):** `21` audited Pure-`Init` Lean 4.37.0 theorems (`T1`–`T4`; `0` Mathlib/`sorry`/`native_decide`/`Classical.choice`), `7/7` failing negative controls (`rc = 1`), `5/5` Z3/SymPy proofs, and `10` vendored `CC0-1.0` certified $`S^3/S^4/S^5`$ spherical templates ([DOI 10.5281/zenodo.25108994](https://doi.org/10.5281/zenodo.25108994)).
 2. **Zero-Dep C++20 `AVX-512`/POSIX Engine (`include/cover_ttc/`, `src/cover_ttc/native_bridge.py`):** Header-only SoA kernels with `ctypes` bridge and exact-parity NumPy fallback — **`0` index mismatches** vs scalar across `100,000` candidates and **`49.43x` CELF `AVX-512` speedup** vs naive C++.
 3. **Drop-In Shim, Prefix Pruner & `cover-ttc` CLI (`src/cover_ttc/{shim,prefix_pruner,cli}.py`):** 1-line fail-closed candidate selection, 48-token mid-prefix pruning, Voronoi blind-spot auditing, and certificate checks (`backend="auto"|"native"|"python"`).
 

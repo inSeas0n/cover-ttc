@@ -31,7 +31,7 @@ abstract: >-
   Cover-TTC (Q-Cover-TTC) resolves the twin failure modes of test-time compute candidate
   selection and benchmark coreset curation: mode collapse in Top-PRM/Best-of-N selection and
   low-probability outlier waste in unweighted farthest-point sampling. The repository combines
-  20 pure Init-only Lean 4.37.0 theorems (T1-T4) and 7/7 failing negative controls, 5/5 Z3/SymPy
+  21 pure Init-only Lean 4.37.0 theorems (T1-T4) and 7/7 failing negative controls, 5/5 Z3/SymPy
   proofs, a zero-dependency header-only C++20 AVX-512/POSIX engine with ctypes bridge and
   fail-closed CLI/shim, vendored CC0-1.0 certified S^3/S^4/S^5 spherical templates, and strictly
   0 B-GPU sealed blind-holdout evaluations across multi-basin Pass@k, evolutionary search with
