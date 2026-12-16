@@ -1,0 +1,18 @@
+{
+  "schema_version": "cover_ttc_holdout_manifest_v1",
+  "dataset_name": "suite_c_arc_challenge",
+  "n_items": 1172,
+  "split_policy": "contiguous_non_overlapping",
+  "seed": 20261215,
+  "n_dev": 586,
+  "n_holdout": 586,
+  "dev_range": [
+    0,
+    585
+  ],
+  "holdout_range": [
+    586,
+    1171
+  ],
+  "manifest_sha256": "940d71d408bb7809702c203b50620f3ee95d86127f75fb9767b910aba11a56f1"
+}

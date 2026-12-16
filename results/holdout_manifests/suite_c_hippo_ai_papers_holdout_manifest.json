@@ -1,0 +1,18 @@
+{
+  "schema_version": "cover_ttc_holdout_manifest_v1",
+  "dataset_name": "suite_c_hippo_ai_papers",
+  "n_items": 1200,
+  "split_policy": "contiguous_non_overlapping",
+  "seed": 20261215,
+  "n_dev": 600,
+  "n_holdout": 600,
+  "dev_range": [
+    0,
+    599
+  ],
+  "holdout_range": [
+    600,
+    1199
+  ],
+  "manifest_sha256": "a9b0b69a876507d12170eb09939954bf6686d45d960223a194d0b1bff92cf8b5"
+}

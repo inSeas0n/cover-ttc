@@ -1,0 +1,18 @@
+{
+  "schema_version": "cover_ttc_holdout_manifest_v1",
+  "dataset_name": "suite_b_evo_search",
+  "n_items": 240,
+  "split_policy": "contiguous_non_overlapping",
+  "seed": 20261215,
+  "n_dev": 40,
+  "n_holdout": 200,
+  "dev_range": [
+    0,
+    39
+  ],
+  "holdout_range": [
+    40,
+    239
+  ],
+  "manifest_sha256": "0bbb0519acf4bc85ca4f3814cfd64c9e8c930ca6b9277e480f526f8e3548b763"
+}

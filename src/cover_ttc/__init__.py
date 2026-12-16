@@ -1,0 +1,82 @@
+"""Cover-TTC v1.0.0: Quality-Weighted Sequential Covering-Radius Packing (0 B GPU)."""
+
+from cover_ttc.algorithms import (
+    DEFAULT_SPHERICAL_CERT_ROOT,
+    SelectionResult,
+    calibrate_kernel_bandwidth_dev,
+    calibrate_support_threshold_dev,
+    celf_qcover,
+    certified_template_steering,
+    compute_covering_radius,
+    iid_bon,
+    load_certified_spherical_template,
+    logdet_dpp,
+    naive_submodular_qcover,
+    normalize_rows,
+    pairwise_angular_distance,
+    pure_gonzalez,
+    support_gated_fp,
+    top_prm,
+    weighted_k_center,
+)
+from cover_ttc.native_bridge import (
+    build_native_library,
+    native_available,
+    native_celf_qcover,
+    native_info,
+    native_support_gated_fp,
+    native_template_match,
+    native_voronoi_holes,
+)
+from cover_ttc.prefix_pruner import (
+    PrefixPruneResult,
+    compute_prefix_token_savings,
+    prune_prefix_pool,
+    prune_prefix_texts,
+)
+from cover_ttc.shim import (
+    assert_certified,
+    audit_blindspots,
+    prune_prefixes,
+    select_candidates,
+    verify_certificates,
+)
+
+__version__ = "1.0.0"
+
+__all__ = [
+    "DEFAULT_SPHERICAL_CERT_ROOT",
+    "PrefixPruneResult",
+    "SelectionResult",
+    "__version__",
+    "assert_certified",
+    "audit_blindspots",
+    "build_native_library",
+    "calibrate_kernel_bandwidth_dev",
+    "calibrate_support_threshold_dev",
+    "celf_qcover",
+    "certified_template_steering",
+    "compute_covering_radius",
+    "compute_prefix_token_savings",
+    "iid_bon",
+    "load_certified_spherical_template",
+    "logdet_dpp",
+    "naive_submodular_qcover",
+    "native_available",
+    "native_celf_qcover",
+    "native_info",
+    "native_support_gated_fp",
+    "native_template_match",
+    "native_voronoi_holes",
+    "normalize_rows",
+    "pairwise_angular_distance",
+    "prune_prefix_pool",
+    "prune_prefix_texts",
+    "prune_prefixes",
+    "pure_gonzalez",
+    "select_candidates",
+    "support_gated_fp",
+    "top_prm",
+    "verify_certificates",
+    "weighted_k_center",
+]

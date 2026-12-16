@@ -1,0 +1,15 @@
+name = "cover_ttc_lean"
+version = "0.1.0"
+defaultTargets = ["MetricCovering", "SupportGateDominance", "SubmodularQCover", "SphericalBlindSpot"]
+
+[[lean_lib]]
+name = "MetricCovering"
+
+[[lean_lib]]
+name = "SupportGateDominance"
+
+[[lean_lib]]
+name = "SubmodularQCover"
+
+[[lean_lib]]
+name = "SphericalBlindSpot"

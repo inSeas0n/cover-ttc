@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this software, formal proofs, or benchmark datasets, please cite this work."
+title: "Cover-TTC: Quality-Weighted Sequential Covering-Radius Packing for Test-Time Compute, Evolutionary Search, and Stereological Blind-Spot Auditing"
+version: 1.0.0
+date-released: "2026-12-16"
+type: software
+authors:
+  - family-names: Endres
+    given-names: Jordan D.
+    email: jdendres93@gmail.com
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+    website: "https://jordanendres.com"
+repository-code: "https://github.com/inSeas0n/cover-ttc"
+url: "https://jordanendres.com/systems"
+license:
+  - MIT
+  - CC0-1.0
+keywords:
+  - test-time compute
+  - covering radius
+  - spherical coverings
+  - submodular optimization
+  - CELF
+  - best-of-n
+  - prefix pruning
+  - benchmark auditing
+  - Lean 4
+  - AVX-512
+  - Z3
+abstract: >-
+  Cover-TTC (Q-Cover-TTC) resolves the twin failure modes of test-time compute candidate
+  selection and benchmark coreset curation: mode collapse in Top-PRM/Best-of-N selection and
+  low-probability outlier waste in unweighted farthest-point sampling. The repository combines
+  20 pure Init-only Lean 4.37.0 theorems (T1-T4) and 7/7 failing negative controls, 5/5 Z3/SymPy
+  proofs, a zero-dependency header-only C++20 AVX-512/POSIX engine with ctypes bridge and
+  fail-closed CLI/shim, vendored CC0-1.0 certified S^3/S^4/S^5 spherical templates, and strictly
+  0 B-GPU sealed blind-holdout evaluations across multi-basin Pass@k, evolutionary search with
+  PACE selective verification, stereological embedding blind-spot audits, and real
+  Qwen2.5-0.5B-Instruct CPU GSM8K/IFEval rollouts.

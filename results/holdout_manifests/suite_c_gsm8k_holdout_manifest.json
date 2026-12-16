@@ -1,0 +1,18 @@
+{
+  "schema_version": "cover_ttc_holdout_manifest_v1",
+  "dataset_name": "suite_c_gsm8k",
+  "n_items": 1319,
+  "split_policy": "contiguous_non_overlapping",
+  "seed": 20261215,
+  "n_dev": 660,
+  "n_holdout": 659,
+  "dev_range": [
+    0,
+    659
+  ],
+  "holdout_range": [
+    660,
+    1318
+  ],
+  "manifest_sha256": "c7ca3c8af6ddb0f144692bd743e1265725e23b046cd1d0321298f411af21a339"
+}

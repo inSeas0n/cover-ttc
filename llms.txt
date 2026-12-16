@@ -1,0 +1,20 @@
+# Cover-TTC (`inSeas0n/cover-ttc`, v1.0.0)
+> Quality-Weighted Sequential Covering-Radius Packing (`Q-Cover-TTC`) for Test-Time Compute (`Pass@k` & Mid-Prefix Pruning), Evolutionary Search with `PACE`, and Stereological Voronoi-Hole Benchmark Auditing (Strictly `0 B` GPU). Independent research by Jordan D. Endres (ORCID `0009-0007-1081-324X`, https://jordanendres.com); not affiliated with or endorsed by Google LLC or Google DeepMind.
+
+## Epistemic Tiers
+- **Tier 1 (Machine-Checked Formal):** `20` pure `Init`-only Lean 4.37.0 theorems (`T1`–`T4`; `0` Mathlib/`sorry`/`native_decide`/`Classical.choice`) + `7/7` failing `lean/neg/*.lean` controls (`rc=1`) + `5/5` Z3/SymPy proofs.
+- **Tier 2 (Deterministic Native & CPU Empirical, `0 B` GPU):** Header-only C++20 `AVX-512`/POSIX engine (`0/100,000` scalar mismatches, `49.43x` CELF vs C++ naive), Suites A/B/C (`n_boot=5,000`), and real `Qwen2.5-0.5B-Instruct` CPU rollouts (`16` dev + `64` blind holdout each on `GSM8K` & `IFEval`, honest `IFEval` raw-logprob boundary).
+- **Reserved (`v1.1.0`):** `sm_89` CUDA kernels, `Qwen2.5-1.5B` GPU sweeps, and `CC-BY-4.0` monograph (`paper/main.tex`).
+
+## Core Entrypoints
+- [README.md](README.md): Quickstart, 1-line drop-in Python shim & `cover-ttc` CLI, and headline verified results.
+- [docs/BENCHMARKS.md](docs/BENCHMARKS.md): Full Phase 0 (Suites A/B/C) & Phase 1 (C++20 SIMD + `Qwen2.5-0.5B` CPU `GSM8K`/`IFEval`) tables.
+- [src/cover_ttc/shim.py](src/cover_ttc/shim.py) & [src/cover_ttc/cli.py](src/cover_ttc/cli.py): Fail-closed API (`select_candidates`, `prune_prefixes`, `audit_blindspots`, `verify_certificates`, `assert_certified`) and `cover-ttc` CLI.
+- [include/cover_ttc/](include/cover_ttc/) & [src/cover_ttc/native/](src/cover_ttc/native/): Zero-dep C++20 `AVX-512`/POSIX headers + `ctypes` C-API bridge + exact NumPy fallback.
+- [lean/](lean/) & [src/cover_ttc/data/](src/cover_ttc/data/): `T1`–`T4` Lean proofs + `10` vendored CC0-1.0 S^3/S^4/S^5 spherical templates (`10.5281/zenodo.25108994`).
+
+## Reproducible Verification (`0 B` GPU)
+- `sha256sum -c SHA256SUMS.txt`
+- `cd lean && lake build`
+- `CUDA_VISIBLE_DEVICES=-1 uv run --no-sync ruff check src benchmarks tests && uv run --no-sync ty check --python-platform linux src benchmarks tests && uv run --no-sync python -m pytest -v`
+- `CUDA_VISIBLE_DEVICES=-1 uv run --no-sync cover-ttc audit-summary --json && uv run --no-sync cover-ttc verify-certs`

@@ -1,0 +1,19 @@
+{
+  "schema_version": "cover_ttc_holdout_manifest_v1",
+  "dataset_name": "phase1_qwen_gsm8k",
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "split_policy": "contiguous_non_overlapping",
+  "seed": 20261216,
+  "n_items": 80,
+  "n_dev": 16,
+  "n_holdout": 64,
+  "dev_range": [
+    0,
+    15
+  ],
+  "holdout_range": [
+    16,
+    79
+  ],
+  "manifest_sha256": "059094a31b3ff95ce452b0e375f3d0f5ff872560cdac11cfc4391323069c2c78"
+}

@@ -1,0 +1,93 @@
+{
+  "schema_version": "cover_ttc_phase1_simd_bench_v1",
+  "cuda_visible_devices": "-1",
+  "platform": "Windows-11-10.0.29716-SP0",
+  "machine": "AMD64",
+  "native_info": {
+    "available": true,
+    "library_name": "cover_ttc_native_9a22bf2aecc8c5a0.dll",
+    "abi_version": 100,
+    "isa_level": "avx512",
+    "avx512_active": true,
+    "platform": "win32"
+  },
+  "ollama_pre_vram": {
+    "reachable": true,
+    "size_vram": 0,
+    "zero_vram_ok": true,
+    "loaded_models": [
+      {
+        "name": "embeddinggemma-2:latest",
+        "size_vram": 0
+      }
+    ]
+  },
+  "ollama_post_vram": {
+    "reachable": true,
+    "size_vram": 0,
+    "zero_vram_ok": true,
+    "loaded_models": [
+      {
+        "name": "embeddinggemma-2:latest",
+        "size_vram": 0
+      }
+    ]
+  },
+  "gates_passed": true,
+  "cross_language_512_mismatches": {
+    "fp_py_vs_native_avx": 0,
+    "fp_native_avx_vs_scalar": 0,
+    "celf_py_vs_native_avx": 0,
+    "celf_native_avx_vs_scalar": 0,
+    "celf_native_avx_vs_naive": 0
+  },
+  "fp_100k_parity": {
+    "n_candidates": 100000,
+    "dim": 64,
+    "k": 16,
+    "repeats": 5,
+    "avx512_median_ms": 29.266999976243824,
+    "scalar_median_ms": 52.089700009673834,
+    "simd_speedup": 1.7798100267179866,
+    "selected_index_mismatches": 0,
+    "trash_count": 0,
+    "covering_radius_plausible_deg": 83.38652687759453
+  },
+  "celf_100k_target_parity": {
+    "n_candidates": 100000,
+    "n_targets": 256,
+    "dim": 64,
+    "k": 16,
+    "avx512_ms": 629.9355999799445,
+    "scalar_ms": 992.7069999976084,
+    "simd_speedup": 1.5758864874904888,
+    "selected_index_mismatches": 0,
+    "n_gain_evals": 164409,
+    "naive_gain_evals": 1440000,
+    "celf_eval_ratio": 0.11417291666666667
+  },
+  "celf_self_coverage_speedup": {
+    "n_candidates": 2048,
+    "dim": 64,
+    "k": 32,
+    "repeats": 5,
+    "celf_avx512_median_ms": 55.08020002162084,
+    "celf_scalar_median_ms": 95.29290004866198,
+    "naive_scalar_median_ms": 2722.539200040046,
+    "naive_numpy_median_ms": 79.22779995715246,
+    "speedup_celf_avx512_vs_naive_scalar": 49.42863676913587,
+    "speedup_celf_avx512_vs_naive_numpy": 1.4384079928187057,
+    "speedup_celf_avx512_vs_celf_scalar": 1.7300754175049526,
+    "mismatches_vs_celf_scalar": 0,
+    "mismatches_vs_naive_scalar": 0,
+    "mismatches_vs_naive_numpy": 0,
+    "n_gain_evals": 5953,
+    "naive_gain_evals": 59008,
+    "celf_eval_ratio": 0.10088462581344902
+  },
+  "template_and_voronoi_parity": {
+    "template_match_mismatches": 0,
+    "voronoi_max_radius_deg": 38.288332223742636,
+    "voronoi_scalar_abs_diff_rad": 0.0
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "cover_ttc_holdout_manifest_v1",
+  "dataset_name": "suite_a_isotropic_null",
+  "n_items": 150,
+  "split_policy": "contiguous_non_overlapping",
+  "seed": 20261316,
+  "n_dev": 30,
+  "n_holdout": 120,
+  "dev_range": [
+    0,
+    29
+  ],
+  "holdout_range": [
+    30,
+    149
+  ],
+  "manifest_sha256": "59f7cef9ace48ee8465f74af17b926eb0fc5c30ef90da13a960d38a450f93d7b"
+}

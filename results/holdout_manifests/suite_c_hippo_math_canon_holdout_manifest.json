@@ -1,0 +1,18 @@
+{
+  "schema_version": "cover_ttc_holdout_manifest_v1",
+  "dataset_name": "suite_c_hippo_math_canon",
+  "n_items": 1200,
+  "split_policy": "contiguous_non_overlapping",
+  "seed": 20261215,
+  "n_dev": 600,
+  "n_holdout": 600,
+  "dev_range": [
+    0,
+    599
+  ],
+  "holdout_range": [
+    600,
+    1199
+  ],
+  "manifest_sha256": "b4311476ab89b0beb4e09bdcda37846fd8119b132779d16c43cb1752b6cc2212"
+}

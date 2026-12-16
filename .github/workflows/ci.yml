@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify LF SHA256SUMS.txt integrity
+        run: |
+          test -f SHA256SUMS.txt
+          ! grep -q $'\r' SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Install elan and Lean 4.37.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Verify Lean 4.37.0 T1-T4 proofs and 7/7 rc=1 negative controls
+        run: |
+          cd lean
+          lake build
+          for f in MetricCovering.lean SupportGateDominance.lean SubmodularQCover.lean SphericalBlindSpot.lean; do
+            lean -D warningAsError=true -D warn.sorry=true "$f"
+          done
+          for f in neg/*.lean; do
+            set +e
+            out=$(lean -D warningAsError=true -D warn.sorry=true "$f" 2>&1)
+            rc=$?
+            set -e
+            if [ "$rc" -ne 1 ]; then
+              echo "Negative control $f expected rc=1, got rc=$rc"
+              echo "$out"
+              exit 1
+            fi
+          done
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Sync Python 3.14 dev environment (torch-free)
+        run: uv sync --python 3.14 --extra dev
+
+      - name: Build C++20 POSIX native library and verify parity
+        env:
+          CUDA_VISIBLE_DEVICES: "-1"
+          PYTHONUTF8: "1"
+        run: |
+          uv run --no-sync python -c "from cover_ttc.native_bridge import build_native_library, native_info; p = build_native_library(force_rebuild=True); print(p, native_info())"
+          uv run --no-sync python -m pytest tests/test_native_engine.py -v
+
+      - name: Lint, format check, and cross-platform ty typecheck
+        run: |
+          uv run --no-sync ruff check src benchmarks tests
+          uv run --no-sync ruff format --check src benchmarks tests
+          uv run --no-sync ty check --python-platform linux src benchmarks tests
+
+      - name: Run full pytest suite (0 B GPU)
+        env:
+          CUDA_VISIBLE_DEVICES: "-1"
+          PYTHONUTF8: "1"
+          COVER_TTC_LEAN_MAX_SECONDS: "180"
+        run: uv run --no-sync python -m pytest -v
+
+      - name: Verify installed cover-ttc CLI outside repo cwd with PYTHONPATH stripped
+        env:
+          CUDA_VISIBLE_DEVICES: "-1"
+          PYTHONUTF8: "1"
+        run: |
+          CLI=$(uv run --no-sync python -c "import shutil; print(shutil.which('cover-ttc'))")
+          TMPD=$(mktemp -d)
+          (cd "$TMPD" && env -u PYTHONPATH "$CLI" audit-summary --json)
+          (cd "$TMPD" && env -u PYTHONPATH "$CLI" select --k 6 --tau 0.35 --strict)
+          (cd "$TMPD" && env -u PYTHONPATH "$CLI" verify-certs)

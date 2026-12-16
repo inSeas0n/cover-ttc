@@ -1,0 +1,43 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "cover-ttc",
+  "version": "1.0.0",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "description": "Formally verified quality-weighted sequential covering-radius packing framework (Q-Cover-TTC) for test-time compute, evolutionary search with PACE selective verification, and stereological Voronoi-hole benchmark blind-spot auditing, featuring pure Init-only Lean 4.37.0 proofs, Z3/SymPy certificates, a zero-dependency header-only C++20 AVX-512/POSIX engine, fail-closed shim/CLI, and strictly 0 B-GPU sealed blind-holdout evaluations.",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0007-1081-324X",
+      "givenName": "Jordan D.",
+      "familyName": "Endres",
+      "email": "jdendres93@gmail.com",
+      "url": "https://jordanendres.com"
+    }
+  ],
+  "codeRepository": "https://github.com/inSeas0n/cover-ttc",
+  "url": "https://jordanendres.com/systems",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC0-1.0"
+  ],
+  "programmingLanguage": [
+    "Python",
+    "C++",
+    "Lean 4"
+  ],
+  "keywords": [
+    "test-time compute",
+    "covering radius",
+    "spherical coverings",
+    "submodular optimization",
+    "CELF",
+    "best-of-n",
+    "prefix pruning",
+    "benchmark auditing",
+    "Lean 4",
+    "AVX-512",
+    "Z3"
+  ]
+}

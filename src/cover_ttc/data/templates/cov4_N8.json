@@ -1,0 +1,63 @@
+{
+  "schema_version": "cover_ttc_spherical_template_v1",
+  "license": "CC0-1.0",
+  "source_doi": "10.5281/zenodo.25108994",
+  "source_repo": "https://github.com/inSeas0n/high-d-spherical-coverings",
+  "D": 4,
+  "N": 8,
+  "n_facets": 16,
+  "cert_deg_ub": 60.00000000000005,
+  "cos_rho_lb": 0.5,
+  "cert_sha256": "59f1b268b369f16d9d93108b09c1da8302e5f0c5ad34c28cff0a454b4008de6d",
+  "npy_sha256": "26bbb744bb4b9e701dad24751550375075bc55ed291bd948fef8c6fe6ea83dc8",
+  "coordinates": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      -1.0,
+      -0.0,
+      -0.0,
+      -0.0
+    ],
+    [
+      -0.0,
+      -1.0,
+      -0.0,
+      -0.0
+    ],
+    [
+      -0.0,
+      -0.0,
+      -1.0,
+      -0.0
+    ],
+    [
+      -0.0,
+      -0.0,
+      -0.0,
+      -1.0
+    ]
+  ]
+}
