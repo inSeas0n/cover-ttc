@@ -1,4 +1,4 @@
-# Cover-TTC (`inSeas0n/cover-ttc`, v1.0.0)
+# Cover-TTC (`inSeas0n/cover-ttc`, v1.0.0, DOI `10.5281/zenodo.25280144` / Concept `10.5281/zenodo.25280143`)
 > Quality-Weighted Sequential Covering-Radius Packing (`Q-Cover-TTC`) for Test-Time Compute (`Pass@k` & Mid-Prefix Pruning), Evolutionary Search with `PACE`, and Stereological Voronoi-Hole Benchmark Auditing (Strictly `0 B` GPU). Independent research by Jordan D. Endres (ORCID `0009-0007-1081-324X`, https://jordanendres.com); not affiliated with or endorsed by Google LLC or Google DeepMind.
 
 ## Epistemic Tiers

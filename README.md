@@ -8,6 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/inSeas0n/cover-ttc/releases/tag/v1.0.0"><img src="https://img.shields.io/github/v/release/inSeas0n/cover-ttc?style=flat-square&color=1a73e8&label=Release" alt="Release v1.0.0"></a>
+  <a href="https://doi.org/10.5281/zenodo.25280144"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25280144-1a73e8?style=flat-square" alt="Zenodo v1.0.0 DOI"></a>
   <a href="https://github.com/inSeas0n/cover-ttc/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/inSeas0n/cover-ttc/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT_%2F_CC0-188038?style=flat-square" alt="Licenses: MIT, CC0-1.0"></a>
   <a href="https://jordanendres.com/systems"><img src="https://img.shields.io/badge/Hub-jordanendres.com-7472fe?style=flat-square" alt="Systems Hub"></a>
@@ -96,4 +97,4 @@ uv run --no-sync python -m pytest -v
 
 - **Licenses:** Code [`MIT`](LICENSE) · Lean proofs, vendored spherical templates & benchmark data [`CC0-1.0`](LICENSE-DATA-CC0) (templates cite DOI [`10.5281/zenodo.25108994`](https://doi.org/10.5281/zenodo.25108994)).
 - **AI Disclosure:** Assisted by **Gemini 4 Neon xHigh**; all Lean 4.37.0 proofs, Z3/SymPy checks, C++20 cross-ISA parity checks, and `0 B`-GPU benchmarks were independently machine-verified locally.
-- **Citation:** See [`CITATION.cff`](CITATION.cff) and [`codemeta.json`](codemeta.json).
+- **Citation:** [`CITATION.cff`](CITATION.cff) · [`codemeta.json`](codemeta.json) · Zenodo [`10.5281/zenodo.25280144`](https://doi.org/10.5281/zenodo.25280144) (Concept [`10.5281/zenodo.25280143`](https://doi.org/10.5281/zenodo.25280143)).

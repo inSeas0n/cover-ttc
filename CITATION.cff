@@ -3,6 +3,14 @@ message: "If you use this software, formal proofs, or benchmark datasets, please
 title: "Cover-TTC: Quality-Weighted Sequential Covering-Radius Packing for Test-Time Compute, Evolutionary Search, and Stereological Blind-Spot Auditing"
 version: 1.0.0
 date-released: "2026-12-16"
+doi: "10.5281/zenodo.25280144"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25280144"
+    description: "Zenodo archival DOI for v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25280143"
+    description: "Zenodo concept DOI representing all versions (latest release)"
 type: software
 authors:
   - family-names: Endres
