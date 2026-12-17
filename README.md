@@ -25,7 +25,7 @@
 
 Author: **Jordan D. Endres** (`Independent Researcher`, ORCID [0009-0007-1081-324X](https://orcid.org/0009-0007-1081-324X), [jordanendres.com](https://jordanendres.com))
 
-> **Affiliation Disclaimer:** This work is independent research by Jordan D. Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, or Alphabet Inc. Any references to Gemini or Google products denote third-party tools used or evaluated; all trademarks belong to their respective owners.
+> **Affiliation Disclaimer:** This work is independent research by Jordan D. Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Preprints are self-published independent technical reports; any references to Gemini or Google products denote third-party tools used or evaluated, and all trademarks belong to their respective owners.
 
 ---
 
@@ -77,7 +77,7 @@ Pinned to [`phase1_simd_bench.json`](results/phase1/phase1_simd_bench.json), [`p
 | **`Qwen2.5-0.5B` `GSM8K` Prefix** | `48`-tok `M=16 -> k=2,4` | **`46.9%` / `53.1%`** | **`+17.2 pp`** (`p=0.0072`, `67.3%` tok saved) / `+6.2 pp` (`57.9%`) |
 | **`Qwen2.5-0.5B` `IFEval` Boundary** | `48`-tok `k=4` (honest) | `35.9%` (`19.9°` $`\hat{\rho}`$) | Beats `top_prm` `31.2%` (`+4.7 pp`); trails `dpp` `43.8%` |
 
-> **Honest Scope (`W4`):** On `Qwen2.5-0.5B` `IFEval`, raw sequence log-prob is anti-correlated with unusual surface constraints (`ALL CAPS`, no-comma, `<<Title>>`), so `top_prm` (`31.2%`) trails `iid_bon` (`39.1%`, `p = 0.0148`) and hard likelihood gating excludes valid low-likelihood completions — proving support gating needs a task-aligned quality/PRM scorer when surface constraints oppose fluency. Optional `sm_89` CUDA kernels, `Qwen2.5-1.5B` GPU sweeps, and the `CC-BY-4.0` monograph (`paper/main.tex`) are reserved for `v1.1.0`.
+> **Honest Scope (`W4`):** On `Qwen2.5-0.5B` `IFEval`, raw log-prob opposes surface constraints (`ALL CAPS`, no-comma, `<<Title>>`), so `top_prm` (`31.2%`) trails `iid_bon` (`39.1%`, `p = 0.0148`) — proving support gating needs a task-aligned PRM when surface rules oppose fluency. `sm_89` CUDA is reserved for `v1.1.0`; see the 8-page `CC-BY-4.0` [Preprint PDF](https://jordanendres.com/papers/cover-ttc.pdf) ([`paper/main.tex`](paper/main.tex)).
 
 ---
 

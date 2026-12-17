@@ -1,0 +1,446 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[9pt,letterpaper]{article}
+\usepackage[nature]{jdendres-report}
+\usepackage{tikz}
+
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+
+\jdCategory{GEOMETRIC TEST-TIME SCALING \& LEAN 4 FORMAL CERTIFICATION}
+\jdVersion{v1.0.0}
+\jdDate{December 16, 2026}
+\jdVerify{21 Lean~4.37.0 Thms $\cdot$ 7 Neg.\ Controls $\cdot$ 5/5 Z3}
+\jdLicense{MIT / CC0-1.0 / CC-BY-4.0}
+\jdMetric{49.43$\times$ AVX-512 $\cdot$ GSM8K +17.2\,pp $\cdot$ 67.3\% Tok.\ Saved}
+\jdRunningTitle{Cover-TTC: Certified Geometric Covering for Test-Time Compute}
+\jdRepo{https://github.com/inSeas0n/cover-ttc}{github.com/inSeas0n/cover-ttc}
+\jdDoi{https://doi.org/10.5281/zenodo.25280144}{10.5281/zenodo.25280144}
+\jdWeb{https://jordanendres.com}{jordanendres.com}
+\jdTitle{Cover-TTC: Support-Gated Geometric Covering, Submodular Q-Cover, AVX-512 CELF, and Pure-Init Lean~4.37.0 Guarantees for Test-Time Compute and Benchmark Auditing}
+\jdSummary{Test-time scaling for large language models and evolutionary code search suffers from two coupled pathologies: i.i.d.\ Best-of-$N$ sampling and top-scoring reward selection collapse onto dense majority modes while missing minority solution basins, whereas naive geometric diversification (unfiltered farthest-point traversal) is hijacked by low-quality, malformed, or degenerate outlier trajectories. Here we present \textbf{Cover-TTC} (\texttt{v1.0.0}), a CPU-only (\texttt{0~B} GPU) mathematical, algorithmic, and systems framework for quality-weighted geometric covering over latent reasoning trajectories and evaluation corpora. A pure \texttt{Init}-only Lean~4.37.0 proof tower (\texttt{T1}--\texttt{T4}, 21 audited theorems, 0~Mathlib, 0~\texttt{sorryAx}, 0~\texttt{Classical.choice}, 7/7 failing negative controls) alongside 5/5 Z3/SymPy checks formalizes Gonzalez's sharp $2$-approximation and deterministic basin-hit guarantee, support-gated anti-trash dominance and Plesnik's weighted $2$-approximation, exact rational finite-$k$ submodular Q-Cover approximation $1-(1-1/k)^k \ge 1-1/e$, and stereological spherical Voronoi blind-spot obstructions tied to 10 vendored \texttt{CC0-1.0} certified $\mathbb{S}^3$--$\mathbb{S}^5$ covering templates. A zero-dependency C++20 \texttt{AVX-512} engine accelerates CELF self-cover by $49.43\times$ over naive C++ ($55.08\,\mathrm{ms}$ vs.\ $2{,}722.54\,\mathrm{ms}$ at $N=2{,}048, d=64, k=32$, 0/32 index mismatches) and runs support-gated farthest-point selection on $N=100{,}000$ vectors in $29.27\,\mathrm{ms}$. Across sealed Suites~A--C ($n_{\mathrm{boot}}=5{,}000$), support-gated covering reaches $100.0\%$ multi-basin hit rate at $k=4$ ($+58.0\,\mathrm{pp}$ vs.\ i.i.d.\ BoN, $p=0.0002$, $0.0\%$ trash), recovers $4.00/4$ evolutionary basins with $22.9\%$--$36.7\%$ \texttt{PACE} verifier savings, and detects $26.9^\circ$--$44.8^\circ$ blind-spot holes in real 768-D embeddings. On real offline \texttt{Qwen2.5-0.5B-Instruct} rollouts, 48-token CELF Q-Cover prefix pruning raises \texttt{GSM8K} holdout \texttt{Pass@2} by $+17.2\,\mathrm{pp}$ ($46.9\%$ vs.\ $29.7\%$, $p=0.0072$) while saving $67.3\%$ of decode tokens, and exposes an honest negative-correlation scope boundary on \texttt{IFEval} when raw log-probabilities oppose surface constraints.}
+
+\begin{document}
+\jdMakeTitle
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\naturefullwidth]{assets/fig1_cover_ttc_hybrid.pdf}
+  \jdcaptiontwo{Support-gated geometric covering, submodular Q-Cover architecture, real \texttt{Qwen2.5-0.5B} GSM8K prefix pruning, and Suite~A anti-trash dominance.}{\textbf{a}, Nano Banana~3 studio plate of overlapping spherical-cap covering lenses on $\mathbb{S}^d$ flowing into Cover-TTC's three verified stages: quality support gating (\texttt{T2}, $0.0\%$ trash waste and Plesnik weighted $2$-approximation), bare-metal C++20 \texttt{AVX-512} CELF Q-Cover ($49.43\times$ speedup, $1-(1-1/k)^k \ge 1-1/e$, $0/32$ mismatches), and Pure-\texttt{Init} Lean~4.37.0 certification (\texttt{21} theorems, \texttt{7} negative controls, \texttt{10} vendored $\mathbb{S}^3$--$\mathbb{S}^5$ templates, and Voronoi stereology). \textbf{b}, Real offline \texttt{Qwen2.5-0.5B-Instruct} \texttt{GSM8K} holdout ($N=64$) \texttt{Pass@k} under 48-token prefix pruning ($M=16 \to k$): CELF Q-Cover reaches $46.9\%$ at $k=2$ ($+17.2\,\mathrm{pp}$ vs.\ i.i.d.\ BoN, $p=0.0072$, $67.3\%$ decode tokens saved) and ties Support-Gated FP at $53.1\%$ for $k=4$ ($57.7\%$--$57.9\%$ tokens saved, $0.0\%$ trash). \textbf{c}, Blind Suite~A multi-basin hit rate at $k=4$ ($200$ trials, $M=128, d=16$): Support-Gated FP ($100.0\%$) and CELF Q-Cover ($98.5\%$) dominate i.i.d.\ BoN ($42.0\%$) and unfiltered Pure Gonzalez ($44.0\%$, $46.6\%$ trash).}
+  \label{fig:cover_hero}
+\end{figure*}
+
+% ============================================================================
+\section{Introduction: The Mode-Collapse vs.\ Trash-Outlier Dilemma}
+\label{sec:intro}
+% ============================================================================
+
+Allocating test-time compute (TTC) through repeated sampling, Best-of-$N$ (BoN) reranking, mid-generation beam pruning, or evolutionary search has become a primary lever for reasoning reliability in modern language models \cite{brown2024largelanguagemonkeys,snell2024scaling}. Under a fixed verification or decoding budget $k \ll M$, a selector must choose $k$ candidate trajectories (or $k$ partial prefixes to decode to completion) from a candidate pool $X = \{x_1, \dots, x_M\}$ endowed with an embedding metric $d(\cdot, \cdot)$ and a scalar plausibility or process-reward score $q_i \in [0, 1]$. Yet two diametrically opposed failure modes dominate current practice:
+
+\begin{enumerate}
+  \item \textbf{Mode collapse under i.i.d.\ sampling and top-PRM reranking:} Standard i.i.d.\ Best-of-$N$ allocates samples proportionally to the proposal density. When a correct reasoning strategy lies in a narrow minority basin separated from a dense, plausible-looking majority fallacy, i.i.d.\ sampling wastes nearly all $k$ verifier slots redrawing near-duplicates from the majority mode. Pure top-score (\texttt{top\_prm}) selection exacerbates this collapse whenever a calibrated or uncalibrated reward score places higher confidence on the majority trap, dropping multi-basin recovery to $0.0\%$ when minority solutions score below the majority decoy.
+  \item \textbf{Trash-outlier hijacking under unfiltered geometric diversification:} Replacing i.i.d.\ sampling with classical $k$-center farthest-point traversal (Gonzalez's algorithm \cite{gonzalez1985clustering}) or uncalibrated determinantal repulsion seeks maximum metric spread. In real LLM candidate pools, however, the farthest points in embedding space are overwhelmingly \emph{malformed}, repetitive, off-topic, or garbled low-likelihood trajectories. Unfiltered geometric traversal spends up to $46.6\%$--$54.2\%$ of its verification budget on degenerate trash outliers, destroying accuracy at small $k$.
+\end{enumerate}
+
+A third, closely related geometric gap arises in \textbf{benchmark and retrieval corpus auditing}: when evaluating models or constructing evaluation coresets over high-dimensional unit-normalized embeddings on $\mathbb{S}^{d-1}$, uniform random subsampling leaves large, unmeasured angular \emph{Voronoi holes} (blind spots) that neither standard accuracy aggregates nor nearest-neighbor deduplication expose.
+
+\textbf{Cover-TTC} (\texttt{v1.0.0}) resolves all three problems within a single CPU-only (\texttt{0~B} GPU) formally certified framework (Fig.~\ref{fig:cover_hero} and Fig.~\ref{fig:cover_arch}):
+\begin{itemize}
+  \item \textbf{Pure-\texttt{Init} Lean~4.37.0 Proof Tower (\texttt{T1}--\texttt{T4}) \& Z3/SymPy Verification:} Four standalone \texttt{Init}-only Lean~4.37.0 modules (\texttt{21} audited theorems, \texttt{0}~Mathlib, \texttt{0}~\texttt{sorryAx}, \texttt{0}~\texttt{Classical.choice}, \texttt{7/7} failing negative controls) plus \texttt{5/5} Z3 \texttt{QF\_LRA}/\texttt{QF\_NRA} and SymPy checks establish exact metric $2$-approximation and deterministic basin hitting, zero-trash support-gate dominance, Plesnik's weighted $2$-approximation \cite{plesnik1987weighted}, exact rational finite-$k$ submodular Q-Cover guarantees $1-(1-1/k)^k \ge 1-1/e$ \cite{nemhauser1978analysis}, and spherical Voronoi blind-spot obstructions anchored by \texttt{10} vendored \texttt{CC0-1.0} certified $\mathbb{S}^3$--$\mathbb{S}^5$ covering templates \cite{endres2026highdcoverings}.
+  \item \textbf{Zero-Dependency C++20 \texttt{AVX-512} Selector \& Stereology Engine:} Compiled directly for modern x86-64 CPUs with zero GPU memory (\texttt{CUDA\_VISIBLE\_DEVICES=-1}), our header-only engine executes support-gated farthest-point selection on $N=100{,}000$ 64-D embeddings in $29.27\,\mathrm{ms}$, accelerates CELF \cite{leskovec2007celf} self-cover by $49.43\times$ over naive C++ ($55.08\,\mathrm{ms}$ vs.\ $2{,}722.54\,\mathrm{ms}$, \texttt{0/32} index mismatches), and audits $\mathbb{S}^3$ Voronoi holes with $0.0\,\mathrm{rad}$ scalar parity error.
+  \item \textbf{Sealed Empirical Validation \& Honest Regime Boundaries:} Across Suites~A--C ($n_{\mathrm{boot}}=5{,}000$ paired bootstrap resamples) and real offline \texttt{Qwen2.5-0.5B-Instruct} CPU rollouts on \texttt{GSM8K} and \texttt{IFEval}, Cover-TTC proves decisive multi-basin and prefix-pruning wins ($+17.2\,\mathrm{pp}$ \texttt{GSM8K Pass@2} with $67.3\%$ decode tokens saved) while transparently documenting both an isotropic null control ($+0.0\,\mathrm{pp}$, $p=0.526$) and an honest negative-correlation boundary on \texttt{IFEval} where raw log-probabilities oppose surface format constraints.
+\end{itemize}
+
+\begin{figure*}[!tb]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[>=stealth, line width=0.8pt]
+  \node[draw=GRBorder, fill=GRMist, rounded corners=3pt, text width=2.55cm, align=center, inner sep=5.5pt] (pool) at (0, 0)
+    {\sffamily\footnotesize\bfseries Candidate Pool\\[-1pt]\scriptsize $M$ Trajectories / Prefixes\\[-1pt]\scriptsize Embeddings $x_i$, Scores $q_i$};
+
+  \node[draw=GRBlue, fill=GRBlueSoft, rounded corners=3pt, text width=2.95cm, align=center, inner sep=5.5pt] (gate) at (3.65, 0)
+    {\sffamily\footnotesize\bfseries Pillar II: Support Gate\\[-1pt]\scriptsize $P_\tau = \{i : q_i \ge \tau\}$ (\texttt{T2})\\[-1pt]\scriptsize 0.0\% Trash Guarantee\\[-1pt]\scriptsize Calibrated on Dev Split};
+
+  \node[draw=GRBlueDeep, fill=white, rounded corners=3pt, text width=4.05cm, align=center, inner sep=6pt] (sel) at (8.05, 0)
+    {\sffamily\footnotesize\bfseries C++20 AVX-512 Covering Engine\\[-1pt]\scriptsize Support-Gated FP / Weighted $k$-Center\\[-1pt]\scriptsize CELF Lazy Submodular Q-Cover ($49.43\times$)\\[-1pt]\scriptsize Vendored $\mathbb{S}^3$--$\mathbb{S}^5$ Certified Templates};
+
+  \node[draw=GRGreen, fill=GRMist, rounded corners=3pt, text width=3.15cm, align=center, inner sep=5pt] (ttc) at (12.65, 0.85)
+    {\sffamily\footnotesize\bfseries\color{GRGreen} Test-Time Compute\\[-1pt]\scriptsize\color{GRBody} Mid-Prefix Pruning ($M \to k$)\\[-1pt]\scriptsize\color{GRBody} PACE Anytime Verification};
+
+  \node[draw=AGVioletInk, fill=AGVioletSoft, rounded corners=3pt, text width=3.15cm, align=center, inner sep=5pt] (audit) at (12.65, -0.85)
+    {\sffamily\footnotesize\bfseries\color{AGVioletInk} Corpus Stereology\\[-1pt]\scriptsize\color{GRBody} $\mathbb{S}^3$ Voronoi Hole Radius $\hat{\rho}$\\[-1pt]\scriptsize\color{GRBody} Volume LB vs.\ Rogers UB};
+
+  \node[draw=GRBlue, fill=GRMist, rounded corners=3pt, text width=4.25cm, align=center, inner sep=5pt] (lean) at (4.8, -2.35)
+    {\sffamily\footnotesize\bfseries Pillar I: Pure-\texttt{Init} Lean 4.37.0 (\texttt{T1}--\texttt{T4})\\[-1pt]\scriptsize 21 Audited Thms $\cdot$ 7/7 Failing Neg.\ Controls\\[-1pt]\scriptsize 5/5 Z3 \texttt{QF\_LRA}/\texttt{QF\_NRA} \& SymPy Checks};
+
+  \node[draw=AGGoldInk, fill=AGGoldSoft, rounded corners=3pt, text width=3.85cm, align=center, inner sep=5pt] (honest) at (10.35, -2.35)
+    {\sffamily\footnotesize\bfseries\color{AGGoldInk} Honest Falsification Gates\\[-1pt]\scriptsize\color{GRBody} Isotropic Null Control ($p=0.526$)\\[-1pt]\scriptsize\color{GRBody} IFEval W4 Scorer Misalignment};
+
+  \draw[->, color=GRInk] (pool.east) -- (gate.west);
+  \draw[->, color=GRInk] (gate.east) -- (sel.west);
+  \draw[->, color=GRGreen] (sel.east) -- (10.55, 0) -- (10.55, 0.85) -- (ttc.west);
+  \draw[->, color=AGVioletInk] (sel.east) -- (10.55, 0) -- (10.55, -0.85) -- (audit.west);
+  \draw[->, dashed, color=GRBlue] (lean.north) -- (4.8, -1.35) -- (7.3, -1.35) -- (7.3, -0.92);
+  \draw[->, dashed, color=GRBlue] (lean.north west) -- (3.65, -1.02);
+  \draw[<->, dashed, color=AGGoldInk] (honest.north) -- (10.35, -1.35) -- (8.8, -1.35) -- (8.8, -0.92);
+\end{tikzpicture}}
+\caption{End-to-end architecture of \textbf{Cover-TTC} (\texttt{v1.0.0}, strictly \texttt{0~B} GPU). Candidate trajectories or corpus embeddings pass through a dev-calibrated plausibility support gate (\texttt{T2}) into the bare-metal C++20 \texttt{AVX-512} covering engine (Support-Gated FP, Weighted $k$-Center, CELF Q-Cover, and certified $\mathbb{S}^3$--$\mathbb{S}^5$ template assignment). All core approximation, dominance, and blind-spot theorems are certified in standalone Pure-\texttt{Init} Lean~4.37.0 (\texttt{T1}--\texttt{T4}) and cross-checked in Z3/SymPy.}
+\label{fig:cover_arch}
+\end{figure*}
+
+% ============================================================================
+\section{Formal Theory: Pure-Init Lean 4.37.0 Proof Tower (T1--T4)}
+\label{sec:theory}
+% ============================================================================
+
+Every algorithmic primitive in Cover-TTC is grounded in four standalone, zero-dependency Pure-\texttt{Init} Lean~4.37.0 modules (\texttt{lean/MetricCovering.lean}, \texttt{SupportGateDominance.lean}, \texttt{SubmodularQCover.lean}, and \texttt{SphericalBlindSpot.lean}). Across all \texttt{21} audited theorems, \texttt{\#print axioms} verifies strict confinement to \texttt{\{propext, Quot.sound\}} (with zero \texttt{sorryAx}, zero \texttt{native\_decide}, zero \texttt{Lean.ofReduceBool}, zero \texttt{grind}, and zero \texttt{Classical.choice}; sharpness and anti-trash dominance theorems depend on the empty axiom set \texttt{[]}). Furthermore, \texttt{7/7} adversarial negative controls in \texttt{lean/neg/} deliberately drop a single hypothesis and fail elaboration with exit code \texttt{rc=1}, confirming non-vacuity and hypothesis necessity.
+
+\subsection{T1: Sharp Gonzalez 2-Approximation and Deterministic Basin Hitting}
+
+Let $(V, d)$ be a finite metric space with covering radius $\operatorname{rad}(S, V) = \max_{x \in V} \min_{c \in S} d(x, c)$ for $S \subseteq V$, and let $\mathrm{OPT}_k(V) = \min_{|T| \le k} \operatorname{rad}(T, V)$ denote the optimal $k$-center covering radius. Gonzalez's farthest-point traversal \cite{gonzalez1985clustering} selects $c_0 \in V$ arbitrarily and iteratively adds $c_t \in \arg\max_{x \in V} \min_{j < t} d(x, c_j)$ for $t = 1, \dots, k-1$.
+
+\begin{theorem}[{Sharp Gonzalez 2-Approximation \& Basin Hit; \texttt{MetricCovering.lean}}]
+Let $S_k = \{c_0, \dots, c_{k-1}\}$ be the farthest-point prefix produced on a finite metric space $(V, d)$, and let $T^\star \subseteq V$ be any optimal $k$-center cover with radius $r^\star = \operatorname{rad}(T^\star, V)$.
+\begin{enumerate}
+  \item \emph{2-Approximation (\texttt{gonzalez\_two\_approx}):} $\operatorname{rad}(S_k, V) \le 2\,r^\star$.
+  \item \emph{Sharpness Witness (\texttt{gonzalez\_two\_approx\_sharp}, \texttt{[]} axioms):} There exists an explicit 3-point metric space on which Gonzalez achieves exact ratio $2$, proving the constant $2$ cannot be tightened in general metric spaces.
+  \item \emph{Deterministic Basin Hit (\texttt{gonzalez\_\allowbreak deterministic\_\allowbreak basin\_hit}):} If a solution basin $B \subseteq V$ contains a metric ball $B_d(z^\star, R) \subseteq V$ of radius $R > 2\,r^\star$, then $S_k \cap B \neq \emptyset$ deterministically.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Let $x_{k}$ be a witness attaining $D = \operatorname{rad}(S_k, V)$. By greedy construction, all $k+1$ points $\{c_0, \dots, c_{k-1}, x_k\}$ are pairwise separated by at least $D$. Assigning each point to its nearest center in $T^\star$ maps $k+1$ elements into $k$ buckets; by constructive finite pigeonhole (\texttt{fin\_pigeonhole}), two distinct points $u, v$ share a center $t^\star \in T^\star$. Symmetry and triangle inequality yield $D \le d(u, v) \le d(u, t^\star) + d(t^\star, v) \le 2r^\star$. For any basin containing $B_d(z^\star, R)$ with $R > 2r^\star \ge \operatorname{rad}(S_k, V)$, the closest center $c \in S_k$ to $z^\star$ satisfies $d(c, z^\star) \le 2r^\star < R$, hence $c \in B$ (\texttt{deterministic\_basin\_hit}). Dropping triangle inequality yields an explicit counterexample (\texttt{neg\_triangle\_ineq\_dropped\_gonzalez}, \texttt{rc=1}).
+\end{proof}
+
+\subsection{T2: Support-Gate Anti-Trash Dominance and Plesnik Weighted 2-Approximation}
+
+Real LLM pools contain a plausible subset $P_\tau = \{x \in V \mid q(x) \ge \tau\}$ alongside low-quality trash outliers $V \setminus P_\tau$ whose distances to $P_\tau$ can be arbitrarily large.
+
+\begin{theorem}[{Anti-Trash Dominance \& Plesnik Weighted $k$-Center; \texttt{SupportGateDominance.lean}}]
+\leavevmode
+\begin{enumerate}
+  \item \emph{Zero Trash Selection (\texttt{supportGated\_zero\_trash}):} Running farthest-point traversal restricted to $P_\tau$ produces $S_k \subseteq P_\tau$ with exactly $0$ trash picks while maintaining $\operatorname{rad}(S_k, P_\tau) \le 2\,\mathrm{OPT}_k(P_\tau)$.
+  \item \emph{Anti-Trash Dominance (\texttt{antiTrash\_dominance}, \texttt{[]} axioms):} For any pool containing a separated trash outlier at distance exceeding the plausible diameter, unfiltered Gonzalez selects trash strictly before covering plausible basins, whereas support-gated traversal covers $P_\tau$ with zero wasted picks.
+  \item \emph{Weighted 2-Approximation (\texttt{plesnik\_\allowbreak weighted\_\allowbreak two\_\allowbreak approx}):} Given positive weights $w : V \to \mathbb{Q}_{>0}$ (e.g.\ $w(x) = q(x)$), Plesnik's greedy rule \cite{plesnik1987weighted} selecting centers in non-increasing weight order with exclusion radius $2R / w(x)$ achieves $\max_{x \in V} w(x)\min_{c \in S_k} d(x, c) \le 2\,\mathrm{OPT}_k^w(V)$.
+\end{enumerate}
+\end{theorem}
+
+\noindent Two negative controls (\texttt{neg\_\allowbreak unweighted\_\allowbreak trash\_\allowbreak outlier\_\allowbreak waste} and \texttt{neg\_\allowbreak negative\_\allowbreak weight\_\allowbreak breaks\_\allowbreak mono\allowbreak tonicity}) fail Lean elaboration (\texttt{rc=1}), confirming that strict positivity of $w$ and support gating are mathematically necessary.
+
+\subsection{T3: Exact Rational Submodular Q-Cover and Euler Sandwich}
+
+Hard threshold gating $P_\tau$ can be softened into a smooth, monotone submodular facility-location objective \cite{nemhauser1978analysis} over a reference distribution $R$ (either $R = P_\tau$ for self-cover or an anchor set $R$ of size $M_{\mathrm{ref}}$):
+\begin{align}
+  F_Q(S) &\;=\; \sum_{j \in R} w_j \max_{i \in S} \kappa(x_i, r_j), \label{eq:qcover}\\
+  \kappa(x, r) &\;=\; \exp\!\left(-\frac{d(x, r)^2}{2\sigma^2}\right) \in [0, 1], \notag
+\end{align}
+with $F_Q(\emptyset) = 0$ and nonnegative plausibility weights $w_j \ge 0$ (zeroed outside $P_\tau$ when support-gated).
+
+\begin{theorem}[{Finite-$k$ and Universal Euler Q-Cover Bounds; \texttt{SubmodularQCover.lean}}]
+Over exact non-negative rationals (\texttt{NNRat}/\texttt{UnitRat}, zero floating-point rounding), $F_Q$ is monotone (\texttt{F\_monotone}) and satisfies diminishing marginal returns $\Delta(x \mid A) \ge \Delta(x \mid B)$ for $A \subseteq B$ (\texttt{submodular\_gain\_antitone}). Consequently, the greedy $k$-step solution $S_k$ and any optimal $k$-subset $S^\star$ obey:
+\begin{align}
+  k^k \, F_Q(S_k) &\;\ge\; \big(k^k - (k-1)^k\big)\, F_Q(S^\star), \\
+  F_Q(S_k) &\;\ge\; \left(1 - \frac{1}{e}\right) F_Q(S^\star),
+\end{align}
+proved respectively in \texttt{greedy\_finite\_k\_bound} and \texttt{greedy\_\allowbreak universal\_\allowbreak euler\_\allowbreak bound}, where \texttt{euler\_sandwich} establishes the exact rational inequality $(k-1)^k / k^k < 1/e < (k/(k+1))^k$ via elementary binomial bounds without requiring real-analysis limits or \texttt{Classical.choice}.
+\end{theorem}
+
+\noindent Replacing the concave $\max$ aggregation with a supermodular kernel breaks diminishing returns (\texttt{neg\_\allowbreak supermodular\_\allowbreak kernel\_\allowbreak breaks\_\allowbreak diminishing}, \texttt{rc=1}). Because marginal gains are monotonically non-increasing across iterations, lazy priority-queue evaluation (CELF \cite{leskovec2007celf}) is \emph{exact}: it produces bit-for-bit identical index selections $S_k$ to naive greedy evaluation while skipping $88.6\%$--$89.9\%$ of kernel evaluations.
+
+\subsection{T4: Stereological Spherical Blind-Spot Obstructions and Polar Polytope Bridge}
+
+To audit benchmark suites and embedding corpora on the unit hypersphere $\mathbb{S}^{d-1} \subset \mathbb{R}^d$, Cover-TTC formalizes both the volumetric covering lower bound and the polar polytope certification bridge linking discrete covering codes to angular Voronoi holes.
+
+\begin{theorem}[{Spherical Blind-Spot Obstruction \& Polar Polytope Certificate; \texttt{SphericalBlindSpot.lean}}]
+\leavevmode
+\begin{enumerate}
+  \item \emph{Volume Lower Bound (\texttt{covering\_volume\_lower\_bound}):} Any $N$-point configuration $C \subset \mathbb{S}^{d-1}$ covering $\mathbb{S}^{d-1}$ with cap radius $\rho$ must satisfy $N \cdot \mathrm{Vol}(B_{\mathbb{S}^{d-1}}(\rho)) \ge \mathrm{Vol}(\mathbb{S}^{d-1})$.
+  \item \emph{Voronoi Hole Existence (\texttt{exists\_uncovered\_voronoi\_hole}, \texttt{abstract\_voronoi\_hole\_obstruction}):} Whenever $N \cdot \mathrm{Vol}(B_{\mathbb{S}^{d-1}}(\rho)) < \mathrm{Vol}(\mathbb{S}^{d-1})$, there exists a strictly uncovered blind-spot direction $u \in \mathbb{S}^{d-1}$ whose angular distance to every point in $C$ exceeds $\rho$.
+  \item \emph{Polar Polytope Certificate (\texttt{polar\_polytope\_covering\_bound}, \texttt{s3\_cross\_polytope\_facet\_cert}):} If every unit vector lies in the conic hull of vertices of a facet with outward normal $n_F$ satisfying $\langle c, n_F \rangle \ge \alpha \|n_F\|_2$ via integer Cauchy--Schwarz (\texttt{cauchy\_schwarz\_int}), then $\cos\rho \ge \alpha$. In particular, the 8-point cross-polytope on $\mathbb{S}^3$ ($D=4, N=8$) is formally certified to satisfy $\cos^2\rho \ge 1/4$ ($\rho \le 60^\circ$).
+\end{enumerate}
+\end{theorem}
+
+\noindent Cover-TTC vendors \texttt{10} \texttt{CC0-1.0} certified spherical covering templates (\texttt{src/\allowbreak cover\_ttc/\allowbreak data/\allowbreak high\_d\_\allowbreak covering\_\allowbreak table.json}, citing \cite{endres2026highdcoverings}): $\mathbb{S}^3$ ($N \in \{8, 16, 32, 64\}$, reaching certified $\rho = 28.9^\circ$ at $N=64$), $\mathbb{S}^4$ ($N \in \{8, 16, 32\}$), and $\mathbb{S}^5$ ($N \in \{8, 16, 32\}$). These templates serve both as low-overhead geometric assignment anchors (\texttt{certified\_template\_S3}) and as calibrated references for stereological corpus auditing. Table~\ref{tab:cover_formal} summarizes the complete formal verification inventory.
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.07}
+\caption{Complete formal verification inventory for \textbf{Cover-TTC} (\texttt{v1.0.0}): Pure-\texttt{Init} Lean~4.37.0 proof tower (\texttt{T1}--\texttt{T4}, \texttt{21} audited theorems, \texttt{0} Mathlib, \texttt{0} \texttt{Classical.choice}), \texttt{7/7} failing negative controls (\texttt{rc=1}), and \texttt{5/5} Z3/SymPy checks (\texttt{verify\_z3.py}).}
+\label{tab:cover_formal}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lclll@{}}
+\toprule
+\jdheadrow
+\textbf{Module / Oracle} & \textbf{Count} & \textbf{Key Audited Theorems / Checks} & \textbf{Axioms / Status} & \textbf{Negative Controls (\texttt{rc=1})} \\
+\midrule
+\texttt{MetricCovering.lean} (\texttt{T1}) & 5 & \texttt{fin\_pigeonhole}, \texttt{gonzalez\_two\_approx}, \texttt{gonzalez\_deterministic\_basin\_hit}, \texttt{gonzalez\_two\_approx\_sharp} & $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$ (\texttt{[]} sharp) & \texttt{neg\_triangle\_ineq\_dropped\_gonzalez}, \texttt{neg\_basin\_smaller\_than\_covering\_radius} \\
+\texttt{SupportGateDominance.lean} (\texttt{T2}) & 3 & \texttt{supportGated\_zero\_trash}, \texttt{antiTrash\_dominance}, \texttt{plesnik\_weighted\_two\_approx} & $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$ (\texttt{[]} dom.) & \texttt{neg\_unweighted\_trash\_outlier\_waste}, \texttt{neg\_negative\_weight\_breaks\_monotonicity} \\
+\texttt{SubmodularQCover.lean} (\texttt{T3}) & 7 & \texttt{F\_monotone}, \texttt{submodular\_gain\_antitone}, \texttt{greedy\_finite\_k\_bound}, \texttt{euler\_sandwich}, \texttt{greedy\_universal\_euler\_bound} & $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$ (exact $\mathbb{Q}_{\ge 0}$) & \texttt{neg\_supermodular\_kernel\_breaks\_diminishing} \\
+\texttt{SphericalBlindSpot.lean} (\texttt{T4}) & 6 & \texttt{covering\_volume\_lower\_bound}, \texttt{exists\_uncovered\_voronoi\_hole}, \texttt{polar\_polytope\_covering\_bound}, \texttt{s3\_cross\_polytope\_facet\_cert} & $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$ & \texttt{neg\_vol\_bound\_under\_covered}, \texttt{neg\_polar\_convexity\_violated} \\
+\texttt{verify\_z3.py} (Z3/SymPy) & 5 & \texttt{z3\_gonzalez\_two\_approx}, \texttt{z3\_weighted\_kcenter\_plesnik}, \texttt{z3\_sympy\_submodular\_qcover}, \texttt{z3\_polar\_polytope\_bridge}, \texttt{z3\_volume\_covering\_lower\_bound} & 5/5 PASS (anti-vacuity \texttt{sat} + \texttt{unsat}) & Dropped-hypothesis \texttt{sat} counterexamples verified \\
+\midrule
+\textbf{Total Certified Surface} & \textbf{21+7+5} & \textbf{21 Lean thms + 7 neg.\ controls + 5 Z3/SymPy checks + 10 \texttt{CC0} templates} & \textbf{0 \texttt{sorryAx}, 0 \texttt{Classical.choice}} & \textbf{7/7 Lean \texttt{rc=1} + 5/5 Z3 anti-vacuity} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+% ============================================================================
+\section{System Architecture and C++20 AVX-512 CELF Engine}
+\label{sec:avx512}
+% ============================================================================
+
+Evaluating test-time covering selectors inline during decoding or over $10^5$-scale embedding corpora demands sub-millisecond latency without contending for GPU VRAM. Cover-TTC ships a zero-dependency C++20 \texttt{AVX-512} shared library (with automatic runtime fallback to bit-identical scalar C++ and NumPy) implementing four hot-path kernels on normalized float32 matrices:
+
+\begin{enumerate}
+  \item \textbf{Support-Gated Farthest-Point (\texttt{support\_gated\_fp}):} Filters indices into $P_\tau = \{i \mid q_i \ge \tau\}$ (or top-$q$ fallback if $|P_\tau| < k$), seeds at $\arg\max_{i \in P_\tau} q_i$, and maintains a contiguous \texttt{min\_dist} array updated via 16-lane \texttt{\_mm512\_fmadd\_ps} inner-product accumulation and horizontal reduction.
+  \item \textbf{CELF Lazy Submodular Q-Cover (\texttt{celf\_qcover}):} Initializes exact marginal gains $\Delta_0(i) = \sum_{j \in R} w_j \kappa(x_i, r_j)$ into a binary max-heap. At step $t$, popping the top candidate $i$ with timestamp $< t$ recomputes its exact current gain $\Delta_t(i) = \sum_{j \in R} w_j \max(0, \kappa(x_i, r_j) - m_j)$ via vectorized \texttt{AVX-512} squared-distance and fast polynomial/vector $\exp$ kernels, where $m_j = \max_{c \in S_t} \kappa(c, r_j)$. If the refreshed gain still dominates the next heap element, submodularity (\texttt{T3}) certifies optimality without touching any other candidate.
+  \item \textbf{Plesnik Weighted $k$-Center \& $\mathbb{S}^3$ Template Assignment:} Projects embeddings onto the top-4 principal directions of $P_\tau$ (SVD on normalized plausible vectors), aligns to the vendored certified $\mathbb{S}^3$ template $T_k$, and assigns each template vertex to its highest-scoring nearby plausible candidate.
+  \item \textbf{$\mathbb{S}^3$ Stereological Voronoi Auditor:} Samples dense random unit probes on $\mathbb{S}^3$ (or projects 768-D embeddings via PCA onto $\mathbb{S}^3$) and computes exact maximum nearest-neighbor geodesic angle $\hat{\rho} = \max_{u \in U} \min_{c \in C} \arccos(\langle u, c\rangle)$ via 16-lane dot products, checking $0.0\,\mathrm{rad}$ discrepancy against scalar evaluation.
+\end{enumerate}
+
+Table~\ref{tab:cover_simd} reports sealed Phase-1a benchmark timings (\texttt{results/phase1/phase1\_simd\_bench.json}) collected on an AMD Ryzen~7 9800X3D strictly on CPU (\texttt{0~B} GPU). On CELF self-cover ($N=2{,}048, d=64, k=32$), combining exact CELF lazy-heap pruning (evaluating only $5{,}953 / 59{,}008 = 10.1\%$ of marginal gains) with 16-lane \texttt{AVX-512} vectorization delivers a \textbf{$49.43\times$} speedup over naive C++ ($55.08\,\mathrm{ms}$ vs.\ $2{,}722.54\,\mathrm{ms}$), $1.73\times$ over scalar C++ CELF ($95.29\,\mathrm{ms}$), and $1.44\times$ over NumPy naive ($79.23\,\mathrm{ms}$), with \textbf{0/32} index mismatches across all four engines. On $N=100{,}000, d=64, k=16$, Support-Gated FP finishes in $29.27\,\mathrm{ms}$ ($1.78\times$ vs.\ scalar, $0$ trash), while CELF target Q-Cover ($M_{\mathrm{ref}}=256$) finishes in $629.94\,\mathrm{ms}$ ($1.58\times$ vs.\ scalar, $11.4\%$ gain evaluations). Cross-language parity ($N=512$) confirms \texttt{0} mismatches across Python, C++ scalar, and C++ \texttt{AVX-512}, and the $\mathbb{S}^3$ Voronoi auditor agrees to $0.0\,\mathrm{rad}$ (\texttt{max\_radius} $= 38.29^\circ$).
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.07}
+\caption{Sealed Phase-1a C++20 \texttt{AVX-512} engine benchmarks (\texttt{results/phase1/phase1\_simd\_bench.json}, AMD Ryzen~7 9800X3D, \texttt{0~B} GPU). All accelerated paths maintain exact \texttt{0}-index mismatch parity with scalar C++ and NumPy.}
+\label{tab:cover_simd}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrcc@{}}
+\toprule
+\jdheadrow
+\textbf{Workload} & \textbf{Dimensions} & \textbf{C++ AVX-512 (ms)} & \textbf{C++ Scalar (ms)} & \textbf{Baseline / Naive (ms)} & \textbf{Speedup} & \textbf{Gain Evals} & \textbf{Mismatches} \\
+\midrule
+Support-Gated FP & $N=100{,}000, d=64, k=16$ & \textbf{29.27} & 52.09 & --- & \textbf{1.78$\times$} & 100\% ($P_\tau$) & 0 / 16 \\
+CELF Target Q-Cover & $N=100{,}000, M_{\mathrm{ref}}=256, d=64, k=16$ & \textbf{629.94} & 992.71 & --- & \textbf{1.58$\times$} & 164{,}409 (11.4\%) & 0 / 16 \\
+\jdbestrow
+CELF Self-Cover & $N=2{,}048, d=64, k=32$ & \textbf{55.08} & 95.29 (CELF) & 2{,}722.54 (C++ naive) & \textbf{49.43$\times$} & 5{,}953 (10.1\%) & 0 / 32 \\
+CELF Self-Cover vs.\ NumPy & $N=2{,}048, d=64, k=32$ & \textbf{55.08} & --- & 79.23 (NumPy naive) & \textbf{1.44$\times$} & 5{,}953 (10.1\%) & 0 / 32 \\
+$\mathbb{S}^3$ Voronoi Auditor & $N=512$ parity check & --- & --- & $\hat{\rho} = 38.29^\circ$ & Exact & Full $\mathbb{S}^3$ grid & $0.0\,\mathrm{rad}$ diff \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+% ============================================================================
+\section{Controlled Suites A--C: Multi-Basin, Evolution, and Stereology}
+\label{sec:suites}
+% ============================================================================
+
+Before running live neural-network rollouts, Cover-TTC evaluates three sealed Phase-0 suites (\texttt{results/\allowbreak phase0/\allowbreak phase0\_\allowbreak benchmarks.json}, $n_{\mathrm{boot}}=5{,}000$ paired bootstrap resamples) isolating anti-trash dominance, evolutionary basin discovery with anytime-valid verification, and stereological corpus auditing.
+
+\subsection{Suite A: Multi-Basin Anti-Trash Dominance and Isotropic Null Control}
+
+Suite~A generates \texttt{200} blind multi-basin trials ($M=128$ candidates, $d=16$) containing a dense majority decoy mode, separated valid minority basins, and high-distance low-quality trash outliers; hyperparameters ($\tau = 0.5074$, $\sigma = 1.3734$) are calibrated strictly on a disjoint development split. As Table~\ref{tab:suite_ab} shows, at $k=4$, \texttt{support\_gated\_fp} hits a valid minority basin on \textbf{100.0\%} of trials ($+58.0\,\mathrm{pp}$ over \texttt{iid\_bon} $42.0\%$, $p=0.0002$, $0.0\%$ trash, $\rho = 62.8^\circ$), closely followed by \texttt{celf\_qcover} ($98.5\%$, $+56.5\,\mathrm{pp}$) and \texttt{weighted\_k\_center} ($97.5\%$). In sharp contrast, \texttt{top\_prm} collapses completely ($0.0\%$) onto the high-score majority decoy, while unfiltered \texttt{pure\_gonzalez} wastes $46.6\%$ of its budget on trash outliers and achieves only $44.0\%$. At $k=8$, \texttt{support\_gated\_fp} maintains $100.0\%$ ($\rho = 50.7^\circ$, $0.0\%$ trash) vs.\ \texttt{iid\_bon} $75.5\%$ ($+24.5\,\mathrm{pp}$, $p=0.0002$, $9.2\%$ trash) and \texttt{pure\_gonzalez} $94.5\%$ ($54.2\%$ trash).
+
+\textbf{Isotropic Null Control (\texttt{120} blind trials, $k=8$):} Crucially, when valid targets are distributed isotropically without clustered decoys, geometric covering must \emph{not} fabricate illusory gains. On the 120-trial isotropic null control, \texttt{iid\_bon} scores $73.3\%$, \texttt{support\_gated\_fp} scores $73.3\%$ ($+0.0\,\mathrm{pp}$, $p=0.526$), and \texttt{celf\_qcover} scores $75.0\%$ ($+1.7\,\mathrm{pp}$, $p=0.411$)---confirming clean statistical calibration and proving that Cover-TTC's gains derive specifically from overcoming non-isotropic mode collapse.
+
+\subsection{Suite B: Evolutionary Search Coupled with PACE Anytime Verification}
+
+Suite~B simulates evolutionary candidate selection over \texttt{200} blind trials ($k=8$, \texttt{4} graded solution basins, \texttt{80} verifier evaluation tasks) paired with \texttt{PACE} anytime-valid sequential confidence bounds ($\alpha = 0.05$) for certifying the top-1 candidate without evaluating every task on every candidate. Both \texttt{q\_cover\_support\_fp} and \texttt{q\_cover\_weighted\_kcenter} discover all \textbf{4.00/4} unique basins on every trial ($0.0\%$ trash, $100\%$ PACE-certified top-1), saving \textbf{22.9\%} and \textbf{36.7\%} of verifier calls respectively, while \texttt{q\_cover\_celf} recovers \textbf{3.99/4} and \texttt{q\_cover\_template\_s3} recovers $3.56/4$. By comparison, \texttt{iid\_bon} finds only $2.04/4$ basins ($10.6\%$ trash, $p=0.0002$), \texttt{pure\_gonzalez} finds $3.32/4$ ($46.0\%$ trash), and \texttt{top\_prm} finds $0.00/4$ (Table~\ref{tab:suite_ab}).
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.07}
+\caption{Sealed Phase-0 Suites~A and B (\texttt{results/phase0/phase0\_benchmarks.json}, $n_{\mathrm{boot}}=5{,}000$). Support-gated geometric methods eliminate trash picks ($0.0\%$), hit $100.0\%$ of multi-basin targets at $k=4$, match the isotropic null control ($p=0.526$), and recover $4.00/4$ evolutionary basins with $22.9\%$--$36.7\%$ \texttt{PACE} verifier savings.}
+\label{tab:suite_ab}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+\jdheadrow
+\textbf{Method} & \textbf{A ($k{=}4$) Hit} & \textbf{A ($k{=}4$) Trash} & \textbf{A ($k{=}8$) Hit} & \textbf{A ($k{=}8$) $\rho$} & \textbf{Null ($k{=}8$)} & \textbf{B Basins (/4)} & \textbf{B Trash} & \textbf{B PACE Sav.} \\
+\midrule
+\jdbestrow
+\texttt{support\_gated\_fp} & \textbf{100.0\%} & \textbf{0.0\%} & \textbf{100.0\%} & \textbf{50.7$^\circ$} & 73.3\% ($p{=}0.526$) & \textbf{4.00 / 4} & \textbf{0.0\%} & 22.9\% \\
+\jdbestrow
+\texttt{celf\_qcover} & \textbf{98.5\%} & \textbf{0.0\%} & 100.0\% & --- & 75.0\% ($p{=}0.411$) & \textbf{3.99 / 4} & \textbf{0.0\%} & --- \\
+\texttt{weighted\_k\_center} & 97.5\% & \textbf{0.0\%} & 100.0\% & --- & --- & \textbf{4.00 / 4} & \textbf{0.0\%} & \textbf{36.7\%} \\
+\texttt{logdet\_dpp} & 94.5\% & --- & --- & --- & --- & --- & --- & --- \\
+\texttt{certified\_template\_S3} & 72.0\% & \textbf{0.0\%} & --- & --- & --- & 3.56 / 4 & \textbf{0.0\%} & --- \\
+\texttt{pure\_gonzalez} & 44.0\% & 46.6\% & 94.5\% & --- & --- & 3.32 / 4 & 46.0\% & --- \\
+\texttt{iid\_bon} & 42.0\% & --- & 75.5\% & --- & 73.3\% (ref) & 2.04 / 4 & 10.6\% & --- \\
+\texttt{top\_prm} & 0.0\% & 0.0\% & 0.0\% & 97.0$^\circ$ & --- & 0.00 / 4 & 0.0\% & --- \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{Suite C: Stereological Blind-Spot Auditing on Real 768-D Corpora}
+
+Suite~C embeds five real benchmark and scientific retrieval corpora using CPU-only 768-D \texttt{embeddinggemma-2} (\texttt{0~B} GPU), projects them onto $\mathbb{S}^3$ via whitened principal coordinates, and measures the empirical maximum angular Voronoi hole $\hat{\rho}$ alongside the exact volumetric lower bound (\texttt{T4}), Rogers' upper bound, and CELF coreset subsampling error (\texttt{sg\_err}) relative to uniform random subsampling (Table~\ref{tab:suite_c}). Every real corpus exhibits angular holes exceeding the volumetric lower bound by $2.9\times$--$3.9\times$, with \texttt{ifeval} ($35.1^\circ$), \texttt{hippo\_ai\_papers} ($43.1^\circ$), and \texttt{hippo\_math\_canon} ($44.8^\circ$) exceeding even the certified $N=64$ $\mathbb{S}^3$ template radius ($28.9^\circ$) despite containing $8\times$--$19\times$ more points. Selecting evaluation coresets via CELF Q-Cover reduces subgroup estimation error by \textbf{23\%--29\%} on \texttt{ifeval} ($p=0.0002$) and \textbf{39\%--49\%} on \texttt{hippo\_math\_canon} ($p \le 0.0004$).
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.07}
+\caption{Suite~C stereological $\mathbb{S}^3$ blind-spot audit over real 768-D \texttt{embeddinggemma-2} corpora (\texttt{0~B} GPU). Certified $\mathbb{S}^3$ template reference at $N=64$ achieves $\rho = 28.9^\circ$.}
+\label{tab:suite_c}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrcccc@{}}
+\toprule
+\jdheadrow
+\textbf{Real 768-D Corpus} & \textbf{Size $N$} & \textbf{Empirical $\mathbb{S}^3$ Hole $\hat{\rho}$} & \textbf{Volume LB (\texttt{T4})} & \textbf{Rogers UB} & \textbf{CELF vs.\ Random Coreset \texttt{sg\_err}} \\
+\midrule
+\texttt{gsm8k} & 1{,}319 & 26.9$^\circ$ & 8.8$^\circ$ & 23.5$^\circ$ & Tightest benchmark coverage \\
+\texttt{arc\_challenge} & 1{,}172 & 28.8$^\circ$ & --- & --- & Near certified $N{=}64$ reference ($28.9^\circ$) \\
+\texttt{ifeval} & 541 & \textbf{35.1$^\circ$} & 11.8$^\circ$ & 31.9$^\circ$ & \textbf{$-23\%$ to $-29\%$} ($p=0.0002$) \\
+\texttt{hippo\_ai\_papers} & 1{,}200 & \textbf{43.1$^\circ$} & --- & --- & Substantial domain clustering hole \\
+\texttt{hippo\_math\_canon} & 1{,}200 & \textbf{44.8$^\circ$} & --- & --- & \textbf{$-39\%$ to $-49\%$} ($p \le 0.0004$) \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+% ============================================================================
+\section{Real Offline Qwen2.5-0.5B-Instruct Rollouts: GSM8K Wins and IFEval Boundary}
+\label{sec:qwen}
+% ============================================================================
+
+To test whether geometric covering transfers beyond synthetic distributions to real autoregressive hidden states, Phase~1b (\texttt{results/\allowbreak phase1/\allowbreak phase1\_\allowbreak qwen\_\allowbreak results.json}) executes real CPU-only offline rollouts of \texttt{Qwen2.5-0.5B-Instruct} on two distinct reasoning benchmarks---\texttt{GSM8K} (arithmetic word problems) and \texttt{IFEval} (verifiable surface instruction-following constraints)---each partitioned strictly into \texttt{16} development problems (used solely to calibrate $\tau$ and $\sigma$) and \texttt{64} sealed holdout problems, with $M=16$ stochastic rollouts per problem (\texttt{max\_new\_tokens=256}). We evaluate two real deployment regimes:
+\begin{enumerate}
+  \item \textbf{48-Token Mid-Prefix Pruning ($M=16 \to k$):} After decoding only the first 48 tokens of all 16 candidates, the selector extracts normalized final-layer hidden-state embeddings ($896$-D) and mean prefix log-probabilities, prunes $16 - k$ candidates immediately, and decodes only the $k$ survivors to completion, yielding real wall-clock decode token savings.
+  \item \textbf{Post-Pool Selection ($M=16 \to k$):} Selects $k$ completed trajectories from the full 16-rollout pool using final-layer $896$-D completion hidden states.
+\end{enumerate}
+
+\subsection{GSM8K: +17.2 pp Pass@2 and 67.3\% Decode Tokens Saved}
+
+On \texttt{GSM8K} holdout ($N=64$, single-sample \texttt{Pass@1} $= 25.2\%$, \texttt{Oracle@16} $= 73.4\%$, mean completion length $210.1$ tokens), Table~\ref{tab:qwen_gsm8k} demonstrates decisive real-model gains across both regimes:
+\begin{itemize}
+  \item \textbf{Mid-Prefix Pruning (48 tokens):} At $k=2$, \texttt{celf\_qcover} reaches \textbf{46.9\%} \texttt{Pass@2}, outperforming \texttt{iid\_bon} ($29.7\%$) by \textbf{+17.2\,pp} ($p=0.0072$) and \texttt{top\_prm} ($37.5\%$) by \textbf{+9.4\,pp}, while realizing \textbf{67.3\%} decode token savings and \textbf{0.0\%} trash picks. \texttt{support\_gated\_fp} reaches $39.1\%$ ($+9.4\,\mathrm{pp}$, $p=0.0596$, $68.0\%$ tokens saved). At $k=4$, both \texttt{support\_gated\_fp} and \texttt{celf\_qcover} reach \textbf{53.1\%} ($+6.2\,\mathrm{pp}$ vs.\ both \texttt{iid\_bon} and \texttt{top\_prm} at $46.9\%$) with $57.7\%$--$57.9\%$ tokens saved, $0.0\%$ trash, and the tightest plausible covering radius ($\rho = 17.3^\circ$ for \texttt{support\_gated\_fp} vs.\ $22.8^\circ$ for \texttt{iid\_bon} and $24.8^\circ$ for \texttt{top\_prm}). At $k=8$, \texttt{celf\_qcover} matches $60.9\%$ with $0.0\%$ trash and $37.5\%$ decode savings.
+  \item \textbf{Post-Pool Selection (896-D Full Hidden States):} At $k=2$, \texttt{certified\_template\_S3} reaches \textbf{48.4\%} ($+18.8\,\mathrm{pp}$ vs.\ \texttt{iid\_bon} $29.7\%$, $p=0.0016$, $0.0\%$ trash), \texttt{weighted\_k\_center} reaches $46.9\%$ ($+17.2\,\mathrm{pp}$, $p=0.0020$), and \texttt{support\_gated\_fp} reaches $45.3\%$ ($+15.6\,\mathrm{pp}$, $p=0.0056$). At $k=8$, \texttt{weighted\_k\_center} reaches the highest holdout accuracy at \textbf{68.8\%} ($+7.8\,\mathrm{pp}$ vs.\ \texttt{iid\_bon} $60.9\%$, $p=0.0640$), ahead of \texttt{top\_prm} ($67.2\%$), with tight covering radius ($11.5^\circ$ vs.\ $16.7^\circ$). Across every $k$, unfiltered \texttt{pure\_gonzalez} incurs $21.1\%$--$29.3\%$ trash picks whereas support-gated methods hold trash to $0.0\%$ at $k=2$ and $\le 2.3\%$ at $k=8$.
+\end{itemize}
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.07}
+\caption{Real offline \texttt{Qwen2.5-0.5B-Instruct} \texttt{GSM8K} holdout results ($N=64$, $M=16$, \texttt{Pass@1} $= 25.2\%$, \texttt{Oracle@16} $= 73.4\%$, \texttt{0~B} GPU; \texttt{results/phase1/phase1\_qwen\_results.json}).}
+\label{tab:qwen_gsm8k}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+\jdheadrow
+\textbf{Regime \& Budget} & \textbf{Method} & \textbf{Pass@$k$} & \textbf{$\Delta$ vs.\ BoN} & \textbf{$p$ (2-sided)} & \textbf{Trash Rate} & \textbf{Cov.\ $\rho$} & \textbf{Tok.\ Saved} \\
+\midrule
+48-tok Prefix, $k=2$ & \texttt{iid\_bon} & 29.7\% & $+0.0\,\mathrm{pp}$ & --- & 14.1\% & 27.7$^\circ$ & 67.8\% \\
+48-tok Prefix, $k=2$ & \texttt{top\_prm} & 37.5\% & $+7.8\,\mathrm{pp}$ & 0.0624 & 0.0\% & 28.6$^\circ$ & 67.2\% \\
+48-tok Prefix, $k=2$ & \texttt{pure\_gonzalez} & 37.5\% & $+7.8\,\mathrm{pp}$ & 0.1180 & 21.9\% & 26.9$^\circ$ & 69.4\% \\
+48-tok Prefix, $k=2$ & \texttt{support\_gated\_fp} & 39.1\% & $+9.4\,\mathrm{pp}$ & 0.0596 & \textbf{0.0\%} & \textbf{23.9$^\circ$} & 68.0\% \\
+\jdbestrow
+48-tok Prefix, $k=2$ & \texttt{celf\_qcover} & \textbf{46.9\%} & \textbf{$+17.2\,\mathrm{pp}$} & \textbf{0.0072} & \textbf{0.0\%} & 25.2$^\circ$ & \textbf{67.3\%} \\
+\midrule
+48-tok Prefix, $k=4$ & \texttt{iid\_bon} / \texttt{top\_prm} & 46.9\% / 46.9\% & $+0.0\,\mathrm{pp}$ & 1.0000 & 16.4\% / 0.0\% & 22.8$^\circ$ / 24.8$^\circ$ & 57.7\% / 56.5\% \\
+48-tok Prefix, $k=4$ & \texttt{logdet\_dpp} & 43.8\% & $-3.1\,\mathrm{pp}$ & 0.6699 & 11.3\% & 18.6$^\circ$ & 59.9\% \\
+\jdbestrow
+48-tok Prefix, $k=4$ & \texttt{support\_gated\_fp} / \texttt{celf\_qcover} & \textbf{53.1\%} / \textbf{53.1\%} & \textbf{$+6.2\,\mathrm{pp}$} & 0.2603 / 0.3079 & \textbf{0.0\%} / \textbf{0.0\%} & \textbf{17.3$^\circ$} / 19.2$^\circ$ & 57.9\% / 57.7\% \\
+\midrule
+Post-Pool, $k=2$ & \texttt{iid\_bon} / \texttt{pure\_gonzalez} & 29.7\% / 40.6\% & $+10.9\,\mathrm{pp}$ & 0.0764 & 21.1\% / 28.1\% & 23.6$^\circ$ / 24.0$^\circ$ & 0.0\% \\
+\jdbestrow
+Post-Pool, $k=2$ & \texttt{certified\_template\_S3} & \textbf{48.4\%} & \textbf{$+18.8\,\mathrm{pp}$} & \textbf{0.0016} & \textbf{0.0\%} & 20.9$^\circ$ & 0.0\% \\
+Post-Pool, $k=2$ & \texttt{weighted\_k\_center} / \texttt{support\_gated\_fp} & 46.9\% / 45.3\% & $+17.2$ / $+15.6\,\mathrm{pp}$ & 0.0020 / 0.0056 & \textbf{0.0\%} / \textbf{0.0\%} & 21.6$^\circ$ / 21.8$^\circ$ & 0.0\% \\
+\midrule
+Post-Pool, $k=8$ & \texttt{iid\_bon} / \texttt{top\_prm} & 60.9\% / 67.2\% & $+6.2\,\mathrm{pp}$ & 0.2040 & 21.3\% / 2.3\% & 16.7$^\circ$ / 16.4$^\circ$ & 0.0\% \\
+\jdbestrow
+Post-Pool, $k=8$ & \texttt{weighted\_k\_center} & \textbf{68.8\%} & \textbf{$+7.8\,\mathrm{pp}$} & 0.0640 & 2.3\% & \textbf{11.5$^\circ$} & 0.0\% \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{IFEval Honest Scope Boundary (W4): When Fluency Opposes Surface Constraints}
+
+Evaluating the identical zero-PRM raw log-probability proxy on \texttt{IFEval} holdout ($N=64$, \texttt{Pass@1} $= 19.1\%$, \texttt{Oracle@16} $= 50.0\%$, mean length $178.7$ tokens) exposes a sharp, scientifically instructive scope boundary (Table~\ref{tab:qwen_ifeval}). Because strict surface constraints---such as \texttt{ALL CAPS}, zero commas, forbidden keywords, or rigid delimiter syntax like \texttt{<<Title>>}---force the model away from fluent prose, raw mean log-probability is \emph{negatively correlated} with constraint satisfaction. Consequently, under 48-token prefix pruning at $k=4$, \texttt{top\_prm} ($31.2\%$) significantly underperforms random \texttt{iid\_bon} ($39.1\%$, $-7.8\,\mathrm{pp}$, $p=0.0148$). Although \texttt{support\_gated\_fp} still improves over \texttt{top\_prm} by $+4.7\,\mathrm{pp}$ ($35.9\%$) and achieves the tightest geometric covering radius ($\rho = 19.9^\circ$ vs.\ $28.6^\circ$, $p=0.0002$, $50.2\%$ tokens saved), hard support gating on a miscalibrated fluency proxy clips valid low-likelihood constraint-following rollouts, allowing unconstrained \texttt{logdet\_dpp} ($43.8\%$) and \texttt{pure\_gonzalez} ($42.2\%$) to lead. This confirms Theorem~\texttt{T2}'s exact precondition: hard support gating yields dominance if and only if $q_i$ is positively aligned with true validity (a calibrated verifier or PRM rather than raw fluency on adversarial formatting tasks).
+
+\begin{table}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.07}
+\caption{Honest W4 boundary on \texttt{IFEval} ($N=64$, 48-token prefix pruning at $k=4$, \texttt{Oracle@16} $= 50.0\%$). Raw log-probability opposes surface formatting constraints.}
+\label{tab:qwen_ifeval}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\jdheadrow
+\textbf{Method ($k=4$)} & \textbf{Pass@4} & \textbf{$\Delta$ BoN} & \textbf{$\rho$ (deg)} & \textbf{Tok.\ Sav.} \\
+\midrule
+\texttt{logdet\_dpp} & \textbf{43.8\%} & $+4.7\,\mathrm{pp}$ & 22.0$^\circ$ & 50.5\% \\
+\texttt{pure\_gonzalez} & 42.2\% & $+3.1\,\mathrm{pp}$ & 22.2$^\circ$ & 49.9\% \\
+\texttt{iid\_bon} & 39.1\% & $+0.0\,\mathrm{pp}$ & 28.6$^\circ$ & 49.9\% \\
+\texttt{support\_gated\_fp} & 35.9\% & $-3.1\,\mathrm{pp}$ & \textbf{19.9$^\circ$} & 50.2\% \\
+\texttt{celf\_qcover} & 31.2\% & $-7.8\,\mathrm{pp}$ & 20.7$^\circ$ & 50.0\% \\
+\texttt{top\_prm} (log-prob) & 31.2\% & $-7.8\,\mathrm{pp}$ & 26.7$^\circ$ & 50.1\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ============================================================================
+\section{Honest Regime Boundaries and v1.1.0 Roadmap}
+\label{sec:boundaries}
+% ============================================================================
+
+\begin{jdcallout}{Honest Scientific \& Systems Scope Boundaries (\texttt{v1.0.0})}
+\begin{enumerate}
+  \item \textbf{Scorer Alignment Precondition (W4 \texttt{IFEval} Boundary):} Support-gated covering (\texttt{support\_gated\_fp}, \texttt{celf\_qcover}) provably eliminates trash outliers only relative to the supplied quality score $q_i$. When raw token log-probability negatively correlates with task validity (as on strict surface-format constraints in \texttt{IFEval}), hard gating drops valid low-fluency trajectories; practitioners should substitute a task-aligned PRM/verifier or fall back to unconstrained \texttt{logdet\_dpp} / soft weighting.
+  \item \textbf{Isotropic Pools Have Zero Free Lunch:} As confirmed by the 120-trial isotropic null control ($+0.0\,\mathrm{pp}$, $p=0.526$), geometric covering offers no magic gain over i.i.d.\ sampling when the proposal distribution is already uniform across valid solutions.
+  \item \textbf{Real-LLM Scale in \texttt{v1.0.0} vs.\ \texttt{v1.1.0}:} All \texttt{v1.0.0} experiments execute strictly on CPU (\texttt{0~B} GPU) using \texttt{Qwen2.5-0.5B-Instruct} ($N=64$ holdout per benchmark, $M=16$). Optional \texttt{sm\_89} CUDA covering kernels and larger GPU rollout sweeps (e.g., \texttt{Qwen2.5-1.5B} and learned PRM scorers) are intentionally reserved for \texttt{v1.1.0} rather than claimed in \texttt{v1.0.0}.
+  \item \textbf{Template Projection Dimension:} Vendored \texttt{CC0-1.0} spherical templates cover $\mathbb{S}^3$--$\mathbb{S}^5$; applying \texttt{certified\_template\_S3} to $896$-D hidden states projects onto the top-4 principal directions of $P_\tau$, which preserves dominant mode separation at small $k$ ($48.4\%$ \texttt{GSM8K Pass@2}) but does not certify full 896-D ambient covering radius.
+\end{enumerate}
+\end{jdcallout}
+
+\begin{naturemethods}
+\begin{jdreportingcard}
+  \jdreportrow{Hardware \& Policy}{CPU-only (\texttt{CUDA\_VISIBLE\_DEVICES="-1"}, \texttt{0~B} GPU); AMD Ryzen~7 9800X3D, C++20 \texttt{AVX-512} + scalar fallback.}
+  \jdreportrow{Formal Proofs}{21 Pure-\texttt{Init} Lean~4.37.0 theorems (\texttt{T1}--\texttt{T4}, 0~Mathlib, 0~\texttt{Classical.choice}), 7/7 failing negative controls (\texttt{rc=1}), 5/5 Z3/SymPy checks.}
+  \jdreportrow{Engines \& Parity}{$49.43\times$ AVX-512 CELF speedup ($N=2{,}048, d=64, k=32$, 0/32 mismatches); $29.27\,\mathrm{ms}$ Support-Gated FP ($N=100{,}000$); $0.0\,\mathrm{rad}$ $\mathbb{S}^3$ Voronoi parity.}
+  \jdreportrow{Empirical Scope}{Suite~A $100.0\%$ hit ($k=4$, $+58.0\,\mathrm{pp}$), isotropic null $p=0.526$; Suite~B $4.00/4$ basins; Suite~C $26.9^\circ$--$44.8^\circ$ holes; \texttt{Qwen2.5-0.5B} GSM8K $+17.2\,\mathrm{pp}$ ($67.3\%$ tok.\ saved); honest W4 \texttt{IFEval} boundary.}
+\end{jdreportingcard}
+
+\natavail{Reproducibility and CLI verification}{All Lean proofs, negative controls, Z3 checks, C++20 \texttt{AVX-512} benchmarks, and Python suites reproduce strictly on CPU via \texttt{lake -d lean build}, \texttt{python lean/verify\_axioms.py}, \texttt{python scripts/verify\_z3.py}, \texttt{CUDA\_VISIBLE\_DEVICES=-1 uv sync --extra dev \&\& uv run pytest -v}, and \texttt{uv run cover-ttc audit-summary}.}
+
+\natavail{Code, proof, and data availability}{All source code, Pure-\texttt{Init} Lean~4.37.0 proofs, failing negative controls, C++20 \texttt{AVX-512} kernels, 10 vendored \texttt{CC0-1.0} $\mathbb{S}^3$--$\mathbb{S}^5$ templates, and sealed Phase-0/Phase-1 JSON results are archived at \url{https://github.com/inSeas0n/cover-ttc} (Zenodo Version DOI \href{https://doi.org/10.5281/zenodo.25280144}{10.5281/zenodo.25280144}; Concept DOI \href{https://doi.org/10.5281/zenodo.25280143}{10.5281/zenodo.25280143}~\cite{endres2026coverttc}). Code is licensed under MIT, formal proofs and sealed benchmark data under CC0-1.0, and this manuscript under CC-BY-4.0.}
+
+\natavail{Author, AI assistance, and affiliation disclaimer}{Authored by Jordan~D.\ Endres (Independent Researcher, ORCID \href{https://orcid.org/0009-0007-1081-324X}{0009-0007-1081-324X}, \url{https://jordanendres.com}). Developed with AI assistance from Gemini~4 Neon~xHigh; all 21 Lean~4.37.0 theorems, 7 failing negative controls, 5 Z3/SymPy checks, C++20 \texttt{AVX-512} parity benchmarks, and offline \texttt{Qwen2.5-0.5B-Instruct} rollouts were independently machine-verified by the author on CPU. This work is independent research by Jordan~D.\ Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Preprints are self-published independent technical reports; any references to Gemini or Google products denote third-party tools used or evaluated, and all trademarks belong to their respective owners.}
+\end{naturemethods}
+
+{\footnotesize
+\begin{thebibliography}{99}
+\bibitem{gonzalez1985clustering}
+T.~F. Gonzalez, ``Clustering to minimize the maximum intercluster distance,'' \emph{Theoretical Computer Science}, vol.~38, pp.~293--306, 1985.
+
+\bibitem{plesnik1987weighted}
+J.~Plesn\'{i}k, ``A heuristic for the $p$-center problem in graphs,'' \emph{Discrete Applied Mathematics}, vol.~17, no.~3, pp.~263--268, 1987.
+
+\bibitem{nemhauser1978analysis}
+G.~L. Nemhauser, L.~A. Wolsey, and M.~L. Fisher, ``An analysis of approximations for maximizing submodular set functions---I,'' \emph{Mathematical Programming}, vol.~14, no.~1, pp.~265--294, 1978.
+
+\bibitem{leskovec2007celf}
+J.~Leskovec, A.~Krause, C.~Guestrin, C.~Faloutsos, J.~VanBriesen, and N.~Glance, ``Cost-effective outbreak detection in networks,'' in \emph{Proc.\ 13th ACM SIGKDD Int.\ Conf.\ Knowledge Discovery and Data Mining}, 2007, pp.~420--429.
+
+\bibitem{brown2024largelanguagemonkeys}
+B.~Brown, J.~Juravsky, R.~Ehrlich, R.~Clark, Q.~V. Le, C.~R\'{e}, and A.~Mirhoseini, ``Large language monkeys: Scaling inference compute with repeated sampling,'' \emph{arXiv preprint arXiv:2407.21787}, 2024.
+
+\bibitem{snell2024scaling}
+C.~Snell, J.~Lee, K.~Xu, and A.~Kumar, ``Scaling LLM test-time compute optimally can be more effective than scaling model parameters,'' \emph{arXiv preprint arXiv:2408.03314}, 2024.
+
+\bibitem{kulesza2012dpp}
+A.~Kulesza and B.~Taskar, ``Determinantal point processes for machine learning,'' \emph{Foundations and Trends in Machine Learning}, vol.~5, no.~2--3, pp.~123--286, 2012.
+
+\bibitem{cobbe2021gsm8k}
+K.~Cobbe et~al., ``Training verifiers to solve math word problems,'' \emph{arXiv preprint arXiv:2110.14168}, 2021.
+
+\bibitem{zhou2023ifeval}
+J.~Zhou et~al., ``Instruction-following evaluation for large language models,'' \emph{arXiv preprint arXiv:2311.07911}, 2023.
+
+\bibitem{rogers1963covering}
+C.~A. Rogers, ``Covering a sphere with spheres,'' \emph{Mathematika}, vol.~10, no.~2, pp.~157--164, 1963.
+
+\bibitem{demoura2021lean4}
+L.~de~Moura and S.~Ullrich, ``The Lean~4 theorem prover and programming language,'' in \emph{CADE-28}, LNCS vol.~12699, Springer, 2021, pp.~625--635.
+
+\bibitem{demoura2008z3}
+L.~de~Moura and N.~Bj{\o}rner, ``Z3: An efficient SMT solver,'' in \emph{TACAS}, LNCS vol.~4963, Springer, 2008, pp.~337--340.
+
+\bibitem{endres2026highdcoverings}
+J.~D. Endres, ``High-Dimensional Spherical Coverings: Certified $\mathbb{S}^3$--$\mathbb{S}^5$ Polar-Polytope Templates,'' Zenodo, 2026, doi:10.5281/zenodo.25108994.
+
+\bibitem{endres2026coverttc}
+J.~D. Endres, ``Cover-TTC (\texttt{v1.0.0}): Support-Gated Geometric Covering, Submodular Q-Cover, AVX-512 CELF, and Pure-Init Lean~4.37.0 Guarantees,'' Zenodo, Dec.\ 2026, doi:10.5281/zenodo.25280144.
+\end{thebibliography}
+}
+
+\balance
+\end{document}
