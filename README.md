@@ -16,7 +16,7 @@
 </p>
 
 <!-- fleet:constellation:start -->
-> **[@inSeas0n Research Constellation](https://github.com/inSeas0n)** · [Pillar III · Formal Verification & Silicon](https://jordanendres.com/systems) · Related: [`high-d-spherical-coverings`](https://github.com/inSeas0n/high-d-spherical-coverings) · [`relu-cone-packing`](https://github.com/inSeas0n/relu-cone-packing) · [`grassmann-lora`](https://github.com/inSeas0n/grassmann-lora) · [`SphereLUT`](https://github.com/inSeas0n/SphereLUT) · [Agent Index](llms.txt) · [All Repos](https://github.com/inSeas0n/inSeas0n/blob/main/docs/CATALOG.md)
+> **[@inSeas0n Research Constellation](https://github.com/inSeas0n)** · [Pillar II · Silicon & ML](https://jordanendres.com/systems#cover-ttc) · Related: [`high-d-spherical-coverings`](https://github.com/inSeas0n/high-d-spherical-coverings) · [`relu-cone-packing`](https://github.com/inSeas0n/relu-cone-packing) · [`grassmann-lora`](https://github.com/inSeas0n/grassmann-lora) · [`SphereLUT`](https://github.com/inSeas0n/SphereLUT) · [Agent Index](llms.txt) · [All Repos](https://github.com/inSeas0n/inSeas0n/blob/main/docs/CATALOG.md)
 <!-- fleet:constellation:end -->
 
 # Cover-TTC (`v1.0.0`): Quality-Weighted Sequential Covering-Radius Packing
