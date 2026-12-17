@@ -1,0 +1,60 @@
+{
+  "schema_version": "palomar-comparator-v1",
+  "challenge_module": "Challenge",
+  "solution_module": "CoverTTC",
+  "theorem_names": [
+    "CoverTTC.MetricCovering.fin_pigeonhole",
+    "CoverTTC.MetricCovering.gonzalez_two_approx",
+    "CoverTTC.MetricCovering.deterministic_basin_hit",
+    "CoverTTC.MetricCovering.gonzalez_deterministic_basin_hit",
+    "CoverTTC.MetricCovering.gonzalez_two_approx_sharp",
+    "CoverTTC.SupportGateDominance.supportGated_zero_trash",
+    "CoverTTC.SupportGateDominance.antiTrash_dominance",
+    "CoverTTC.SupportGateDominance.plesnik_weighted_two_approx",
+    "CoverTTC.SubmodularQCover.F_cons_eq_add_gain",
+    "CoverTTC.SubmodularQCover.F_monotone",
+    "CoverTTC.SubmodularQCover.submodular_gain_antitone",
+    "CoverTTC.SubmodularQCover.submodular_crossing",
+    "CoverTTC.SubmodularQCover.greedy_finite_k_bound",
+    "CoverTTC.SubmodularQCover.euler_sandwich",
+    "CoverTTC.SubmodularQCover.greedy_universal_euler_bound",
+    "CoverTTC.SphericalBlindSpot.covering_volume_lower_bound",
+    "CoverTTC.SphericalBlindSpot.exists_uncovered_voronoi_hole",
+    "CoverTTC.SphericalBlindSpot.abstract_voronoi_hole_obstruction",
+    "CoverTTC.SphericalBlindSpot.cauchy_schwarz_int",
+    "CoverTTC.SphericalBlindSpot.polar_polytope_covering_bound",
+    "CoverTTC.SphericalBlindSpot.s3_cross_polytope_facet_cert"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true,
+  "lake_dir": "lean",
+  "lean_toolchain": "leanprover/lean4:v4.37.0",
+  "challenge_file": "lean/Challenge.lean",
+  "comparator_hash": "70300504a7739dfa2ed269c304d090bed67d993da0b3b48d52c33436ce752fea",
+  "file_sha256": {
+    "lean/Challenge.lean": "cacc058eed2ad14f50fe32a3af7c4796caf66b2ee8294204495a2d36d8bd4eae",
+    "lean/CoverTTC.lean": "3cee4c748079ca67f58d29b25782522b2cf801eca81e364b641196ca14f5f318",
+    "lean/lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
+    "lean/lakefile.toml": "54c3e70a9770c94103adf4444b89144d9a22350855b86d42fc5f84b8cf654797",
+    "lean/lake-manifest.json": "a2bd8fac231c745d0a21476eb4d48a2c17a1538c781fef1e99fda80866204320"
+  },
+  "paranoid_kernel_receipt": {
+    "lean_check_level": "KERNEL_PARANOID",
+    "kernels_passed": [
+      "con-leche",
+      "con-ron",
+      "lean-kernel-challenge",
+      "leanchecker-paranoid",
+      "nanoda_bin"
+    ],
+    "kernels_skipped": [
+      "lean4lean:incompatible_olean_header_v4.37.0"
+    ],
+    "paranoid_theorems_checked": 21,
+    "note": "100% Pure-Init Lean 4.37.0 (0 Mathlib, 0 Classical.choice); full NDJSON export of all 21 Challenge.lean theorems replays cleanly across leanchecker-paranoid, nanoda_bin, con-leche, and con-ron.",
+    "verify_command": "agy-verify publish-audit --repo cover-ttc --paranoid --palomar-ready --pretty"
+  }
+}

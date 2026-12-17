@@ -1,0 +1,265 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Cover-TTC: Quality-Weighted Sequential Covering-Radius Packing for Test-Time Compute, Evolutionary Search, and Stereological Blind-Spot Auditing"
+  description: >-
+    Pure Init-only Lean 4 (v4.37.0, 0 Mathlib) formalization proving all four core theorem
+    families (T1-T4, 21 audited theorems across 120 positive theorem declarations): sharp
+    Gonzalez 2-approximation and deterministic basin hitting (MetricCovering), universal
+    zero-trash support-gate dominance and Plesnik weighted metric k-center 2-approximation
+    (SupportGateDominance), exact nonnegative-rational submodular Q-Cover finite-k and
+    universal 1 - 1/e Euler approximation bounds (SubmodularQCover), and stereological
+    spherical Voronoi blind-spot obstructions with exact integer polar-polytope covering
+    certificates including the S^3 cross-polytope (SphericalBlindSpot). Restated and
+    axiom-pinned in lean/Challenge.lean (21 audited theorems, strictly <= {propext, Quot.sound},
+    0 Classical.choice, 0 sorryAx, 0 native_decide), independently replayed end-to-end across
+    5 kernels (Lean 4.37.0, leanchecker-paranoid, nanoda_bin, con-leche, con-ron) and paired
+    with 7 failing negative controls (lean/neg/) and 5/5 Z3/SymPy proofs.
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0"
+
+classification:
+  arxiv:
+    - "cs.LG"
+    - "cs.CG"
+    - "cs.DS"
+    - "cs.LO"
+  msc2020:
+    - "68W25"
+    - "52C17"
+    - "90C27"
+    - "68V15"
+
+sources:
+  - title: "Cover-TTC: Support-Gated Geometric Covering, Submodular Q-Cover, AVX-512 CELF, and Pure-Init Lean 4.37.0 Guarantees for Test-Time Compute and Benchmark Auditing"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25280144"
+    type: "article"
+    location: "Section 2 (Formal Theory: Pure-Init Lean 4.37.0 Proof Tower T1-T4)"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+    note: "Version v1.0.0; Concept DOI: https://doi.org/10.5281/zenodo.25280143; manuscript source at paper/main.tex."
+
+related_formalizations:
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with Patrick Hayden's Palomar minimal-import Challenge.lean,
+      formalization.yaml (v0.4), and comparator.json verification convention (arXiv:2611.21749);
+      mathematically independent geometric covering and submodular optimization development
+      using Pure-Init Lean 4.37.0 with zero Mathlib and zero Classical.choice.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon xHigh"
+      framework: "Antigravity"
+      tool_setup: "Pure-Init Lean 4.37.0 Lake build, #guard_msgs constructive axiom pinning, 7/7 negative controls, 5/5 Z3/SymPy checks, and agy-verify 5-kernel replay"
+      cost:
+        hardware: "CPU-only Lean 4.37.0 verification (0 B GPU)"
+  notes: >-
+    Research direction, proof architecture, and verification gates were directed and reviewed by
+    Jordan D. Endres with AI assistance from Gemini 4 Neon xHigh; all Lean 4.37.0 theorems,
+    negative controls, Z3/SymPy checks, and independent external kernel replays
+    (leanchecker-paranoid, nanoda_bin, con-leche, con-ron) were independently machine-checked.
+    Independent research by Jordan D. Endres; not affiliated with, endorsed by, sponsored by, or
+    officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature
+    Portfolio.
+
+status:
+  scope: >-
+    Covers 6 positive Pure-Init Lean 4.37.0 files (4 core theorem modules containing 120 positive
+    theorems plus umbrella CoverTTC.lean and minimal-import Challenge.lean; 0 sorry, 0 Mathlib)
+    and 7 failing negative controls (lean/neg/). The minimal-import Challenge.lean audits all 21
+    headline paper theorems spanning T1-T4 (5 in MetricCovering, 3 in SupportGateDominance, 7 in
+    SubmodularQCover, 6 in SphericalBlindSpot), all strictly constructive (<= {propext, Quot.sound},
+    0 Classical.choice).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "cd lean && lake build && agy-verify publish-audit --repo cover-ttc --paranoid --palomar-ready --pretty"
+  main_results:
+    - declaration: "CoverTTC.MetricCovering.fin_pigeonhole"
+      file: "lean/MetricCovering.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "CoverTTC.MetricCovering.gonzalez_two_approx"
+      file: "lean/MetricCovering.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "CoverTTC.MetricCovering.deterministic_basin_hit"
+      file: "lean/MetricCovering.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "CoverTTC.MetricCovering.gonzalez_deterministic_basin_hit"
+      file: "lean/MetricCovering.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "CoverTTC.MetricCovering.gonzalez_two_approx_sharp"
+      file: "lean/MetricCovering.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "CoverTTC.SupportGateDominance.supportGated_zero_trash"
+      file: "lean/SupportGateDominance.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "CoverTTC.SupportGateDominance.antiTrash_dominance"
+      file: "lean/SupportGateDominance.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "CoverTTC.SupportGateDominance.plesnik_weighted_two_approx"
+      file: "lean/SupportGateDominance.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "CoverTTC.SubmodularQCover.F_cons_eq_add_gain"
+      file: "lean/SubmodularQCover.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "CoverTTC.SubmodularQCover.F_monotone"
+      file: "lean/SubmodularQCover.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "CoverTTC.SubmodularQCover.submodular_gain_antitone"
+      file: "lean/SubmodularQCover.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "CoverTTC.SubmodularQCover.submodular_crossing"
+      file: "lean/SubmodularQCover.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "CoverTTC.SubmodularQCover.greedy_finite_k_bound"
+      file: "lean/SubmodularQCover.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "CoverTTC.SubmodularQCover.euler_sandwich"
+      file: "lean/SubmodularQCover.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "CoverTTC.SubmodularQCover.greedy_universal_euler_bound"
+      file: "lean/SubmodularQCover.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "CoverTTC.SphericalBlindSpot.covering_volume_lower_bound"
+      file: "lean/SphericalBlindSpot.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "CoverTTC.SphericalBlindSpot.exists_uncovered_voronoi_hole"
+      file: "lean/SphericalBlindSpot.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "CoverTTC.SphericalBlindSpot.abstract_voronoi_hole_obstruction"
+      file: "lean/SphericalBlindSpot.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "CoverTTC.SphericalBlindSpot.cauchy_schwarz_int"
+      file: "lean/SphericalBlindSpot.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "CoverTTC.SphericalBlindSpot.polar_polytope_covering_bound"
+      file: "lean/SphericalBlindSpot.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "CoverTTC.SphericalBlindSpot.s3_cross_polytope_facet_cert"
+      file: "lean/SphericalBlindSpot.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    All 21 core T1-T4 theorems in lean/Challenge.lean are 100% Pure-Init constructive (0 Mathlib,
+    0 Classical.choice, 0 float axioms), formalized over exact Nat/Int distances, exact
+    nonnegative rationals (NNRat/UnitRat), and exact integer inner products for the polar-polytope
+    covering bridge. Continuous real-valued RBF kernels, C++20 AVX-512 vs. scalar parity checks,
+    5/5 Z3/SymPy arithmetic/non-vacuity checks, vendored CC0-1.0 S^3-S^5 spherical covering
+    templates, and strictly 0 B-GPU sealed empirical evaluations (Suites A-C and offline
+    Qwen2.5-0.5B-Instruct GSM8K/IFEval rollouts) are verified outside Lean and SHA-256 pinned in
+    SHA256SUMS.txt rather than claimed as Lean theorems.
+
+review:
+  status: "author-verified"
+  notes: >-
+    Verified end-to-end via Pure-Init Lean 4.37.0 Lake build (25 jobs, 0 sorry, 0 warnings),
+    strict Challenge.lean #guard_msgs constructive axiom pinning (21/21 theorems <= {propext,
+    Quot.sound}), isolated temp-copy axiom-pollution rejection tests (sorry and Classical.choice
+    both fail elaboration), 7/7 failing negative controls (lean/neg/), full 44-test CPU pytest
+    suite (0 B GPU), and agy-verify publish-audit --paranoid --palomar-ready passing all 5 kernels
+    (lean-kernel-challenge, leanchecker-paranoid, nanoda_bin, con-leche, con-ron).
+
+alignment:
+  namespace: "CoverTTC"
+  statements:
+    - source: "Paper Theorem T1 (Sharp Gonzalez 2-Approximation & Deterministic Basin Hitting)"
+      lean: "CoverTTC.MetricCovering.{fin_pigeonhole,gonzalez_two_approx,deterministic_basin_hit,gonzalez_deterministic_basin_hit,gonzalez_two_approx_sharp}"
+      file: "lean/MetricCovering.lean"
+      status: "Proved"
+    - source: "Paper Theorem T2 (Support-Gate Anti-Trash Dominance & Plesnik Weighted 2-Approximation)"
+      lean: "CoverTTC.SupportGateDominance.{supportGated_zero_trash,antiTrash_dominance,plesnik_weighted_two_approx}"
+      file: "lean/SupportGateDominance.lean"
+      status: "Proved"
+    - source: "Paper Theorem T3 (Exact Rational Submodular Q-Cover & Universal 1 - 1/e Euler Bound)"
+      lean: "CoverTTC.SubmodularQCover.{F_cons_eq_add_gain,F_monotone,submodular_gain_antitone,submodular_crossing,greedy_finite_k_bound,euler_sandwich,greedy_universal_euler_bound}"
+      file: "lean/SubmodularQCover.lean"
+      status: "Proved"
+    - source: "Paper Theorem T4 (Spherical Blind-Spot Volume Obstruction & Polar Polytope Certificate)"
+      lean: "CoverTTC.SphericalBlindSpot.{covering_volume_lower_bound,exists_uncovered_voronoi_hole,abstract_voronoi_hole_obstruction,cauchy_schwarz_int,polar_polytope_covering_bound,s3_cross_polytope_facet_cert}"
+      file: "lean/SphericalBlindSpot.lean"
+      status: "Proved"

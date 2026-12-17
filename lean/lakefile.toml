@@ -1,6 +1,6 @@
 name = "cover_ttc_lean"
 version = "0.1.0"
-defaultTargets = ["MetricCovering", "SupportGateDominance", "SubmodularQCover", "SphericalBlindSpot"]
+defaultTargets = ["MetricCovering", "SupportGateDominance", "SubmodularQCover", "SphericalBlindSpot", "CoverTTC", "Challenge"]
 
 [[lean_lib]]
 name = "MetricCovering"
@@ -13,3 +13,9 @@ name = "SubmodularQCover"
 
 [[lean_lib]]
 name = "SphericalBlindSpot"
+
+[[lean_lib]]
+name = "CoverTTC"
+
+[[lean_lib]]
+name = "Challenge"
